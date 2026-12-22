@@ -119,7 +119,7 @@ body.student-authenticated #headerProfileButton,body.admin-authenticated #header
   <label>Mobile Number</label><input id="pnkProfileMobile" type="tel" inputmode="tel" maxlength="16" placeholder="Enter mobile number">
   <p class="tiny">Your mobile number will be saved to your profile. OTP verification is required before mobile login can be enabled.</p>
   <button type="button" class="btn btn-blue" id="pnkSaveMobileButton" onclick="window.pnkSaveStudentMobile()">Save Mobile Number</button><p id="pnkProfileMessage" role="status"></p></div>
-</div></div><div class="section-head"><div><h2 data-i18n="examCategories">Exam Categories</h2><p>अपनी पसंद की प्रतियोगी परीक्षा चुनें और तैयारी शुरू करें।</p></div></div><div class="grid exam-category-grid"><button class="tile" onclick="openExam('UPSC')"><div class="tile-icon">🏛️</div><h3>UPSC</h3><p>Civil Services और अन्य UPSC परीक्षाएँ</p></button><button class="tile" onclick="openExam('Jharkhand Exams')"><div class="tile-icon">🌿</div><h3>Jharkhand Exams</h3><p>JPSC | JSSC | Jharkhand GK | All Jharkhand Competitive Exams</p></button><button class="tile" onclick="openExam('SSC')"><div class="tile-icon">📘</div><h3>SSC</h3><p>CGL | CHSL | MTS | GD और अन्य</p></button><button class="tile" onclick="openExam('Railway')"><div class="tile-icon">🚆</div><h3>Railway</h3><p>RRB NTPC | Group D | ALP | Technician | RPF Constable / SI</p></button><button class="tile" onclick="openExam('Defence')"><div class="tile-icon">🛡️</div><h3>Defence</h3><p>NDA | CDS | Agniveer और अन्य</p></button><button class="tile" onclick="openExam('Teaching')"><div class="tile-icon">🎓</div><h3>Teaching</h3><p>TET | CTET | TGT | PGT और अन्य</p></button></div><div id="homeSubjectArea" class="home-subject-area hidden"><div class="section-head"><div><h2 id="homeSubjectHeading">विषय चुनें</h2><p>अपनी परीक्षा का विषय चुनकर Chapters और Study Materials देखें।</p></div></div><div id="homeSubjectList" class="grid home-subject-grid"></div></div></section><section id="smart-study" class="page"><div class="panel"><h2>📚 Smart Visual Study / अध्ययन सामग्री</h2><p class="muted">Browse all available subjects here. Select a subject to open its chapters, PDF notes and video classes.</p><div id="studyExamCategoryGrid" class="study-exam-category-grid" aria-label="Exam Categories"><button type="button" class="study-exam-category" onclick="selectStudyExam('UPSC')"><span>🏛️</span><b>UPSC</b><small>Union Public Service Commission</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Jharkhand Exams')"><span>🌿</span><b>Jharkhand Exams</b><small>JPSC • JSSC</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('SSC')"><span>📋</span><b>SSC</b><small>Staff Selection</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Railway')"><span>🚆</span><b>Railway</b><small>Railway Recruitment</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Defence')"><span>🛡️</span><b>Defence</b><small>Agniveer & Other Defence</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Teaching')"><span>📚</span><b>Teaching</b><small>Teacher Recruitment</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Other Exams')"><span>🎓</span><b>Other Exams</b><small>Other Competitive Exams</small></button></div><div id="studySubjectArea" class="hidden"><div class="study-subject-heading"><h3 class="subhead" id="studySubjectHeading">Subjects</h3><button type="button" class="btn btn-soft" id="studyBackToExams">← Exam Categories</button></div><div id="studySubjectList" class="grid study-all-subject-grid"></div></div><div id="studyChapterArea" class="hidden"><button type="button" class="btn btn-soft study-focus-back" id="studyFocusBack">← वापस Study Menu</button><h3 class="subhead" id="selectedSubjectTitle">Chapter चुनें</h3><div id="studyChapterList" class="chips"></div><div class="admin-box" id="studyNotesSearchBox"><h3>🔎 PDF Notes Search</h3><input id="studyNotesSearch" type="search" placeholder="PDF title, topic, subject या chapter खोजें"><div id="studyNotesSearchResults" aria-live="polite"></div></div><div id="chapterResourceArea" class="admin-box"><h3 id="chapterResourceTitle">अध्ययन सामग्री</h3><p class="muted">इस Chapter में उपलब्ध सामग्री यहाँ दिखाई देगी।</p><div id="chapterResourceList"></div></div></div><div class="note">सामग्री का क्रम: PDF Notes • Video Classes • Mind Maps • Infographics • 3D Learning (यदि उपलब्ध हो) • Practice Questions • Chapter Test।</div></div></section><section id="tests" class="page"><div class="panel test-zone-panel"><div class="test-zone-heading"><div><span class="dashboard-kicker">PNK VISUAL ACADEMY</span><h2>START YOUR EXAM</h2><p class="muted">अपनी परीक्षा चुनें, विषय खोलें और उपलब्ध टेस्ट शुरू करें।</p></div><span class="test-zone-mark">✦</span></div><div class="mock-mode-grid" id="mockModeGrid"><button class="mock-mode-card" type="button" id="subjectMockMode"><b>📘 Subject-wise Mock Test</b><small>Subject चुनें — Free और Paid दोनों टेस्ट</small></button><button class="mock-mode-card" type="button" id="fullMockMode"><b>📝 Full Mock Test</b><small>Exam चुनें — Free और Paid दोनों Full Mock</small></button></div><div id="testCategoryGrid" class="test-category-grid exam-category-grid"><button class="test-category-card" data-category="UPSC" type="button" onclick="selectTestCategory('UPSC')"><span>🏛️</span><b>UPSC</b><small>Civil Services</small></button><button class="test-category-card" data-category="Jharkhand Exams" type="button" onclick="selectTestCategory('Jharkhand Exams')"><span>🌿</span><b>Jharkhand Exams</b><small>JPSC • JSSC • All Jharkhand Exams</small></button><button class="test-category-card" data-category="SSC" type="button" onclick="selectTestCategory('SSC')"><span>📋</span><b>SSC</b><small>Staff Selection</small></button><button class="test-category-card" data-category="Railway" type="button" onclick="selectTestCategory('Railway')"><span>🚆</span><b>Railway</b><small>Railway Exams</small></button><button class="test-category-card" data-category="Defence" type="button" onclick="selectTestCategory('Defence')"><span>🛡️</span><b>Defense</b><small>अग्निवीर • अन्य परीक्षाएँ</small></button><button class="test-category-card" data-category="Teaching" type="button" onclick="selectTestCategory('Teaching')"><span>📚</span><b>Teaching</b><small>शिक्षक भर्ती परीक्षाएँ</small></button><button class="test-category-card" data-category="Other Exams" type="button" onclick="selectTestCategory('Other Exams')"><span>🎓</span><b>Other Exams</b><small>अन्य प्रतियोगी परीक्षाएँ</small></button></div><div id="pnkExamHeader" class="pnk-exam-header hidden" aria-live="polite"></div><div id="testSubExamArea" class="hidden"><div class="test-step-heading"><button type="button" class="test-back-link" onclick="resetTestCategories()">← Back</button><h3 id="testSubExamTitle">परीक्षा चुनें</h3></div><div id="testSubExamGrid" class="test-category-grid"></div></div><div id="testSubjectArea" class="hidden"><div class="test-step-heading"><button type="button" class="test-back-link" onclick="backToExamChoices()">← Back</button><h3 id="testSubjectTitle">विषय चुनें</h3></div><div id="testSubjectGrid" class="test-category-grid subject-grid"></div></div><div id="testCatalogArea" class="hidden"><div class="test-step-heading"><button type="button" class="test-back-link" onclick="backToSubjects()">← Back</button><h3 id="testCatalogTitle">Available Tests</h3></div><div id="testCatalog" class="test-catalog-grid"></div></div><div id="testRunner" class="admin-box" style="display:none"></div><div class="lock-panel"><b>🔒 Student Account</b><p class="muted">Login करके अपनी Test History और Progress सेव करें। Monthly या Yearly Learning Plan से सभी Paid Tests का Access पाएँ।</p><button class="btn btn-gold" onclick="showPage('account')">Student Login / Sign Up</button><button class="btn btn-soft" onclick="showPage('membership')">Learning Plans</button></div></div></section><section id="membership" class="page"><div class="panel"><h2>🎓 Learning Plans / लर्निंग प्लान्स</h2><p class="muted">Admin द्वारा तय Monthly, Yearly और Custom Plans।</p><div id="publicLearningPlans" class="content-grid"><div class="price-card"><h3>Free Student</h3><div class="price">₹0</div><p class="muted">Free Tests और उपलब्ध Free Study Material।</p><button class="btn btn-soft" onclick="showPage('account')">Create Free Account</button></div><div class="price-card featured"><h3>Membership Plans</h3><div class="price">Plans लोड हो रहे हैं...</div><p class="muted">Active membership के दौरान सभी Paid Tests का access।</p><button class="btn btn-gold" onclick="startPremiumCheckout()">Premium Access देखें</button><p class="tiny">Online payment अभी सक्रिय नहीं है। कोई भुगतान न करें। सुरक्षित Payment Gateway और Server-side verification जोड़ना बाकी है।</p></div></div></div></section><section id="current" class="page"><div class="panel"><h2>📰 दैनिक करेंट अफेयर्स</h2><p class="muted">रोजाना की महत्वपूर्ण घटनाएँ और परीक्षा उपयोगी अपडेट।</p><button type="button" class="btn btn-blue daily-current-test-launch" onclick="showPage('tests');setTimeout(()=>selectTestCategory('Daily Current Affairs'),80)">📝 Daily Current Affairs Test शुरू करें</button><div class="item-grid current-affairs-grid" id="currentAffairsGrid"><button class="item current-affairs-card" type="button" data-current-section="National Affairs"><b>🇮🇳 National Affairs</b><small>राष्ट्रीय समसामयिकी</small></button><button class="item current-affairs-card" type="button" data-current-section="International Affairs"><b>🌐 International Affairs</b><small>अंतरराष्ट्रीय घटनाएँ</small></button><button class="item current-affairs-card" type="button" data-current-section="Economy & Banking"><b>📊 Economy & Banking</b><small>अर्थव्यवस्था और बैंकिंग</small></button><button class="item current-affairs-card" type="button" data-current-section="Science & Technology"><b>🔬 Science & Technology</b><small>विज्ञान और तकनीक</small></button><button class="item current-affairs-card" type="button" data-current-section="Jharkhand Current Affairs"><b>🌿 Jharkhand Current Affairs</b><small>झारखंड की महत्वपूर्ण खबरें</small></button><button class="item current-affairs-card" type="button" data-current-section="Sports & Awards"><b>🏅 Sports & Awards</b><small>खेल और पुरस्कार</small></button></div><section id="currentAffairsContent" class="admin-box hidden" aria-live="polite"><button type="button" class="btn btn-soft" id="currentAffairsBack">← सभी Sections</button><h3 id="currentAffairsTitle"></h3><p class="muted" id="currentAffairsEmpty">इस Section में अभी कोई Current Affairs अपडेट अपलोड नहीं किया गया है। Admin द्वारा अपडेट प्रकाशित होने पर यहाँ दिखाई देगा।</p><div id="currentAffairsItems"></div></section></div></section><section id="account" class="page"><div class="panel auth-panel"><h2 style="text-align:center">👤 मेरा अकाउंट</h2><p class="muted" style="text-align:center">अपनी पढ़ाई और टेस्ट प्रगति के लिए Login करें।</p><div class="login-choice"><button type="button" id="studentModeBtn" class="active"><span class="choice-icon">👨‍🎓</span>Student Login</button><button type="button" id="adminModeBtn" class="admin-entry"><span class="choice-icon">🔐</span>Admin Login</button></div><div class="mode-label" id="modeLabel">Student Account</div><div id="authForms"><h3 id="authTitle" style="text-align:center;color:var(--navy)">Student Login</h3><p class="muted" id="authSubtitle" style="text-align:center">नया अकाउंट बनाएँ या अपने अकाउंट में Login करें।</p><form id="authForm"><input type="text" id="fullName" placeholder="पूरा Full Name लिखें" autocomplete="name" class="hidden"><div class="auth-methods" id="authMethods"><button type="button" id="emailMethodBtn" class="active">Email Address से</button><button type="button" id="phoneMethodBtn">मोबाइल OTP से</button></div><p class="auth-choice-note" id="authChoiceNote">Email Address या मोबाइल — इनमें से कोई एक तरीका चुनें। दोनों भरना जरूरी नहीं है।</p><div id="emailLoginFields"><label for="email" class="muted">Email Address एड्रेस</label><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email"><label for="password" class="muted">पासवर्ड</label><input type="password" id="password" placeholder="Enter password (minimum 6 characters)" autocomplete="current-password"><button type="submit" class="btn btn-blue" id="submitAuth">Student Login</button></div></form><div id="phoneLoginFields" class="otp-panel hidden"><p class="otp-help" id="phoneAuthHelp">मोबाइल नंबर पर OTP भेजकर Login करें।</p><label for="phoneNumber" class="muted">मोबाइल नंबर</label><div class="phone-input-wrap"><span class="phone-prefix">+91</span><input type="tel" id="phoneNumber" placeholder="10 अंकों का मोबाइल नंबर" inputmode="numeric" autocomplete="tel-national" maxlength="10"></div><button type="button" class="btn btn-blue" id="sendPhoneOtp">OTP भेजें</button><input type="text" id="phoneOtp" placeholder="6 अंकों का OTP" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="hidden"><button type="button" class="btn btn-blue hidden" id="verifyPhoneOtp">OTP Verify करें</button><div id="recaptcha-container"></div></div><button type="button" id="forgotPassword">पासवर्ड भूल गए? Email Reset करें</button><div class="auth-switch"><span id="switchText">नया अकाउंट बनाना चाहते हैं?</span><button type="button" id="switchMode">Sign Up करें</button></div></div><div id="userPanel">
+</div></div><div class="section-head"><div><h2 data-i18n="examCategories">Exam Categories</h2><p>अपनी पसंद की प्रतियोगी परीक्षा चुनें और तैयारी शुरू करें।</p></div></div><div class="grid exam-category-grid"><button class="tile" onclick="openExam('UPSC')"><div class="tile-icon">🏛️</div><h3>UPSC</h3><p>Civil Services और अन्य UPSC परीक्षाएँ</p></button><button class="tile" onclick="openExam('Jharkhand Exams')"><div class="tile-icon">🌿</div><h3>Jharkhand Exams</h3><p>JPSC | JSSC | Jharkhand GK | All Jharkhand Competitive Exams</p></button><button class="tile" onclick="openExam('SSC')"><div class="tile-icon">📘</div><h3>SSC</h3><p>CGL | CHSL | MTS | GD और अन्य</p></button><button class="tile" onclick="openExam('Railway')"><div class="tile-icon">🚆</div><h3>Railway</h3><p>RRB NTPC | Group D | ALP | Technician | RPF Constable / SI</p></button><button class="tile" onclick="openExam('Defence')"><div class="tile-icon">🛡️</div><h3>Defence</h3><p>NDA | CDS | Agniveer और अन्य</p></button><button class="tile" onclick="openExam('Teaching')"><div class="tile-icon">🎓</div><h3>Teaching</h3><p>TET | CTET | TGT | PGT और अन्य</p></button></div><div id="homeSubjectArea" class="home-subject-area hidden"><div class="section-head"><div><h2 id="homeSubjectHeading">विषय चुनें</h2><p>अपनी परीक्षा का विषय चुनकर Chapters और Study Materials देखें।</p></div></div><div id="homeSubjectList" class="grid home-subject-grid"></div></div></section><section id="smart-study" class="page"><div class="panel"><h2>📚 Smart Visual Study / अध्ययन सामग्री</h2><p class="muted">Browse all available subjects here. Select a subject to open its chapters, PDF notes and video classes.</p><div id="studyExamCategoryGrid" class="study-exam-category-grid" aria-label="Exam Categories"><button type="button" class="study-exam-category" onclick="selectStudyExam('UPSC')"><span>🏛️</span><b>UPSC</b><small>Union Public Service Commission</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Jharkhand Exams')"><span>🌿</span><b>Jharkhand Exams</b><small>JPSC • JSSC</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('SSC')"><span>📋</span><b>SSC</b><small>Staff Selection</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Railway')"><span>🚆</span><b>Railway</b><small>Railway Recruitment</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Defence')"><span>🛡️</span><b>Defence</b><small>Agniveer & Other Defence</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Teaching')"><span>📚</span><b>Teaching</b><small>Teacher Recruitment</small></button><button type="button" class="study-exam-category" onclick="selectStudyExam('Other Exams')"><span>🎓</span><b>Other Exams</b><small>Other Competitive Exams</small></button></div><div id="studySubjectArea" class="hidden"><div class="study-subject-heading"><h3 class="subhead" id="studySubjectHeading">Subjects</h3><button type="button" class="btn btn-soft" id="studyBackToExams">← Exam Categories</button></div><div id="studySubjectList" class="grid study-all-subject-grid"></div></div><div id="studyChapterArea" class="hidden"><button type="button" class="btn btn-soft study-focus-back" id="studyFocusBack">← वापस Study Menu</button><h3 class="subhead" id="selectedSubjectTitle">Chapter चुनें</h3><div id="studyChapterList" class="chips"></div><div class="admin-box" id="studyNotesSearchBox"><h3>🔎 PDF Notes Search</h3><input id="studyNotesSearch" type="search" placeholder="PDF title, topic, subject या chapter खोजें"><div id="studyNotesSearchResults" aria-live="polite"></div></div><div id="chapterResourceArea" class="admin-box"><h3 id="chapterResourceTitle">अध्ययन सामग्री</h3><p class="muted">इस Chapter में उपलब्ध सामग्री यहाँ दिखाई देगी।</p><div id="chapterResourceList"></div></div></div><div class="note">सामग्री का क्रम: PDF Notes • Video Classes • Mind Maps • Infographics • 3D Learning (यदि उपलब्ध हो) • Practice Questions • Chapter Test।</div></div></section><section id="tests" class="page"><div class="panel test-zone-panel"><div class="test-zone-heading"><div><span class="dashboard-kicker">PNK VISUAL ACADEMY</span><h2>START YOUR EXAM</h2><p class="muted">अपनी परीक्षा चुनें, विषय खोलें और उपलब्ध टेस्ट शुरू करें।</p></div><span class="test-zone-mark">✦</span></div><div class="mock-mode-grid" id="mockModeGrid"><button class="mock-mode-card" type="button" id="subjectMockMode"><b>📘 Subject-wise Mock Test</b><small>Subject चुनें — Free और Paid दोनों टेस्ट</small></button><button class="mock-mode-card" type="button" id="fullMockMode"><b>📝 Full Mock Test</b><small>Exam चुनें — Free और Paid दोनों Full Mock</small></button></div><div id="testCategoryGrid" class="test-category-grid exam-category-grid"><button class="test-category-card" data-category="UPSC" type="button" onclick="selectTestCategory('UPSC')"><span>🏛️</span><b>UPSC</b><small>Civil Services</small></button><button class="test-category-card" data-category="Jharkhand Exams" type="button" onclick="selectTestCategory('Jharkhand Exams')"><span>🌿</span><b>Jharkhand Exams</b><small>JPSC • JSSC • All Jharkhand Exams</small></button><button class="test-category-card" data-category="SSC" type="button" onclick="selectTestCategory('SSC')"><span>📋</span><b>SSC</b><small>Staff Selection</small></button><button class="test-category-card" data-category="Railway" type="button" onclick="selectTestCategory('Railway')"><span>🚆</span><b>Railway</b><small>Railway Exams</small></button><button class="test-category-card" data-category="Defence" type="button" onclick="selectTestCategory('Defence')"><span>🛡️</span><b>Defense</b><small>अग्निवीर • अन्य परीक्षाएँ</small></button><button class="test-category-card" data-category="Teaching" type="button" onclick="selectTestCategory('Teaching')"><span>📚</span><b>Teaching</b><small>शिक्षक भर्ती परीक्षाएँ</small></button><button class="test-category-card" data-category="Other Exams" type="button" onclick="selectTestCategory('Other Exams')"><span>🎓</span><b>Other Exams</b><small>अन्य प्रतियोगी परीक्षाएँ</small></button></div><div id="pnkExamHeader" class="pnk-exam-header hidden" aria-live="polite"></div><div id="testSubExamArea" class="hidden"><div class="test-step-heading"><button type="button" class="test-back-link" onclick="resetTestCategories()">← Back</button><h3 id="testSubExamTitle">परीक्षा चुनें</h3></div><div id="testSubExamGrid" class="test-category-grid"></div></div><div id="testSubjectArea" class="hidden"><div class="test-step-heading"><button type="button" class="test-back-link" onclick="backToExamChoices()">← Back</button><h3 id="testSubjectTitle">विषय चुनें</h3></div><div id="testSubjectGrid" class="test-category-grid subject-grid"></div></div><div id="testCatalogArea" class="hidden"><div class="test-step-heading"><button type="button" class="test-back-link" onclick="backToSubjects()">← Back</button><h3 id="testCatalogTitle">Available Tests</h3></div><div id="testCatalog" class="test-catalog-grid"></div></div><div id="testRunner" class="admin-box" style="display:none"></div><div class="lock-panel"><b>🔒 Student Account</b><p class="muted">Login करके अपनी Test History और Progress सेव करें। Monthly या Yearly Learning Plan से सभी Paid Tests का Access पाएँ।</p><button class="btn btn-gold" onclick="showPage('account')">Student Login / Sign Up</button><button class="btn btn-soft" onclick="showPage('membership')">Learning Plans</button></div></div></section><section id="membership" class="page"><div class="panel"><h2>🎓 Learning Plans / लर्निंग प्लान्स</h2><p class="muted">Admin द्वारा तय Monthly, Yearly और Custom Plans।</p><div id="publicLearningPlans" class="content-grid"><div class="price-card"><h3>Free Student</h3><div class="price">₹0</div><p class="muted">Free Tests और उपलब्ध Free Study Material।</p><button class="btn btn-soft" onclick="showPage('account')">Create Free Account</button></div><div class="price-card featured"><h3>Membership Plans</h3><div class="price">Plans लोड हो रहे हैं...</div><p class="muted">Active membership के दौरान सभी Paid Tests का access।</p><button class="btn btn-gold" onclick="startPremiumCheckout()">Premium Access देखें</button><p class="tiny">Online payment अभी सक्रिय नहीं है। कोई भुगतान न करें। सुरक्षित Payment Gateway और Server-side verification जोड़ना बाकी है।</p></div></div></div></section><section id="current" class="page"><div class="panel"><h2>📰 दैनिक करेंट अफेयर्स</h2><p class="muted">रोजाना की महत्वपूर्ण घटनाएँ और परीक्षा उपयोगी अपडेट।</p><button type="button" class="btn btn-blue daily-current-test-launch" onclick="showPage('tests');setTimeout(()=>selectTestCategory('Daily Current Affairs'),80)">📝 Daily Current Affairs Test शुरू करें</button><div class="item-grid current-affairs-grid" id="currentAffairsGrid"><button class="item current-affairs-card" type="button" data-current-section="National Affairs"><b>🇮🇳 National Affairs</b><small>राष्ट्रीय समसामयिकी</small></button><button class="item current-affairs-card" type="button" data-current-section="International Affairs"><b>🌐 International Affairs</b><small>अंतरराष्ट्रीय घटनाएँ</small></button><button class="item current-affairs-card" type="button" data-current-section="Economy & Banking"><b>📊 Economy & Banking</b><small>अर्थव्यवस्था और बैंकिंग</small></button><button class="item current-affairs-card" type="button" data-current-section="Science & Technology"><b>🔬 Science & Technology</b><small>विज्ञान और तकनीक</small></button><button class="item current-affairs-card" type="button" data-current-section="Jharkhand Current Affairs"><b>🌿 Jharkhand Current Affairs</b><small>झारखंड की महत्वपूर्ण खबरें</small></button><button class="item current-affairs-card" type="button" data-current-section="Sports & Awards"><b>🏅 Sports & Awards</b><small>खेल और पुरस्कार</small></button></div><section id="currentAffairsContent" class="admin-box hidden" aria-live="polite"><button type="button" class="btn btn-soft" id="currentAffairsBack">← सभी Sections</button><h3 id="currentAffairsTitle"></h3><p class="muted" id="currentAffairsEmpty">इस Section में अभी कोई Current Affairs अपडेट अपलोड नहीं किया गया है। Admin द्वारा अपडेट प्रकाशित होने पर यहाँ दिखाई देगा।</p><div id="currentAffairsItems"></div></section></div></section><section id="account" class="page"><div class="panel auth-panel"><h2 style="text-align:center">👤 मेरा अकाउंट</h2><p class="muted" style="text-align:center">अपनी पढ़ाई और टेस्ट प्रगति के लिए Login करें।</p><div class="login-choice"><button type="button" id="studentModeBtn" class="active"><span class="choice-icon">👨‍🎓</span>Student Login</button><button type="button" id="adminModeBtn" class="admin-entry"><span class="choice-icon">🔐</span>Admin Login</button></div><div class="mode-label" id="modeLabel">Student Account</div><div id="authForms"><h3 id="authTitle" style="text-align:center;color:var(--navy)">Student Login</h3><p class="muted" id="authSubtitle" style="text-align:center">नया अकाउंट बनाएँ या अपने अकाउंट में Login करें।</p><form id="authForm"><input type="text" id="fullName" placeholder="पूरा Full Name लिखें" autocomplete="name" class="hidden"><div class="auth-methods" id="authMethods"><button type="button" id="emailMethodBtn" class="active">Email Address से</button><button type="button" id="phoneMethodBtn">मोबाइल OTP से</button></div><p class="auth-choice-note" id="authChoiceNote">Email Address या मोबाइल — इनमें से कोई एक तरीका चुनें। दोनों भरना जरूरी नहीं है।</p><div id="emailLoginFields"><label for="email" class="muted">Email Address एड्रेस</label><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email"><label for="password" class="muted">पासवर्ड</label><input type="password" id="password" placeholder="Enter password (minimum 6 characters)" autocomplete="current-password"><button type="submit" class="btn btn-blue" id="submitAuth">Student Login</button></div></form><p id="pnkSupabaseAuthMessage" class="muted" role="status" aria-live="polite"></p><div id="phoneLoginFields" class="otp-panel hidden"><p class="otp-help" id="phoneAuthHelp">मोबाइल नंबर पर OTP भेजकर Login करें।</p><label for="phoneNumber" class="muted">मोबाइल नंबर</label><div class="phone-input-wrap"><span class="phone-prefix">+91</span><input type="tel" id="phoneNumber" placeholder="10 अंकों का मोबाइल नंबर" inputmode="numeric" autocomplete="tel-national" maxlength="10"></div><button type="button" class="btn btn-blue" id="sendPhoneOtp">OTP भेजें</button><input type="text" id="phoneOtp" placeholder="6 अंकों का OTP" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="hidden"><button type="button" class="btn btn-blue hidden" id="verifyPhoneOtp">OTP Verify करें</button><div id="recaptcha-container"></div></div><button type="button" id="forgotPassword">पासवर्ड भूल गए? Email Reset करें</button><div class="auth-switch"><span id="switchText">नया अकाउंट बनाना चाहते हैं?</span><button type="button" id="switchMode">Sign Up करें</button></div></div><div id="userPanel">
 <div id="pnkAccountDashboard" class="pnk-account-dashboard">
   <div class="pnk-account-hero">
     <div class="pnk-account-avatar" id="pnkAccountAvatar">👤</div>
@@ -2536,44 +2536,226 @@ body.student-authenticated #studentTopDetails,body.student-authenticated #studen
 })();
 </script>
 
-<script id="pnk-frontend-only-controller">
-(function () {
-  const note = 'यह सुविधा अभी उपलब्ध नहीं है। Login, Admin, ऑनलाइन डेटा और Upload के लिए नया सुरक्षित Backend जोड़ना बाकी है।';
-  window.pnkFrontendOnly = true;
-  window.pnkOpenStudentProfile = function () {
-    if (typeof window.showPage === 'function') window.showPage('account');
-    else location.hash = '#account';
-  };
-  window.handleHeaderAuth = function () {
-    if (typeof window.showPage === 'function') window.showPage('account');
-    alert(note);
-  };
-  document.addEventListener('submit', function (event) {
-    const form = event.target;
-    if (!form || !(form instanceof HTMLFormElement)) return;
-    if (form.id === 'authForm' || form.closest('#adminDashboard')) {
-      event.preventDefault();
-      const message = form.querySelector('[role="status"], .muted, .message');
-      if (message) message.textContent = note;
-      else alert(note);
+
+
+
+<style id="pnk-supabase-auth-styles">
+#pnkSupabaseAuthMessage{min-height:20px;text-align:center;font-weight:650;overflow-wrap:anywhere}
+body.pnk-auth-busy #submitAuth{opacity:.65;pointer-events:none}
+body.pnk-admin-mode #phoneMethodBtn,body.pnk-admin-mode #phoneLoginFields{display:none!important}
+body.pnk-admin-mode #authMethods,body.pnk-admin-mode #authChoiceNote{display:none!important}
+body.pnk-admin-mode #switchMode,body.pnk-admin-mode .auth-switch{display:none!important}
+body.pnk-admin-mode #fullName{display:none!important}
+body.pnk-authenticated #authForms,body.pnk-authenticated .login-choice{display:none!important}
+body.pnk-authenticated #userPanel{display:block!important}
+body.pnk-authenticated #studentPanel{display:block!important}
+body.pnk-admin-authenticated #studentPanel{display:none!important}
+body.pnk-admin-authenticated #adminDashboard{display:block!important}
+body.pnk-admin-authenticated #pnkStudentAccountLinks{display:none!important}
+body.pnk-admin-authenticated #pnkAdminAccountLinks{display:grid!important}
+#logoutBtn{display:inline-block!important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="pnk-supabase-auth-v1">
+(async function initPNKSupabaseAuth(){
+const createClient = window.supabase && window.supabase.createClient;
+if (!createClient) {
+  const msg = document.getElementById("pnkSupabaseAuthMessage");
+  if (msg) { msg.textContent = "Supabase library लोड नहीं हुई। Internet connection जाँचें और पेज refresh करें।"; msg.style.color = "#b42318"; }
+  console.error("Supabase JS library unavailable; auth handlers were not initialized.");
+  return;
+}
+
+const SUPABASE_URL = 'https://zpnvfvkvsimjpdciladu.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_86E5QxmspakEwaoqJGyXMQ_8yXZpRKs';
+const ADMIN_UID = 'e8eaa5ea-fad4-42bd-a443-94226910313d';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+window.pnkSupabase = supabase;
+
+const $ = id => document.getElementById(id);
+const status = (message, isError=false) => {
+  const el = $('pnkSupabaseAuthMessage');
+  if (el) { el.textContent = message; el.style.color = isError ? '#b42318' : '#167447'; }
+};
+const setBusy = busy => document.body.classList.toggle('pnk-auth-busy', busy);
+let authMode = 'login';
+let accountMode = 'student';
+
+function showAccountPage(){ if(typeof window.showPage==='function') window.showPage('account'); else location.hash='#account'; }
+function setMode(mode){
+  accountMode=mode;
+  document.body.classList.toggle('pnk-admin-mode', mode==='admin');
+  $('studentModeBtn')?.classList.toggle('active', mode==='student');
+  $('adminModeBtn')?.classList.toggle('admin-active', mode==='admin');
+  $('modeLabel').textContent = mode==='admin' ? 'Admin Login' : 'Student Account';
+  if(mode==='admin') setAuthMode('login');
+  status('');
+}
+function setAuthMode(mode){
+  authMode=mode;
+  const signup=mode==='signup';
+  $('authTitle').textContent = accountMode==='admin' ? 'Admin Login' : (signup?'Student Sign Up':'Student Login');
+  $('authSubtitle').textContent = signup ? 'अपना नाम, Email और पासवर्ड डालकर अकाउंट बनाएँ।' : (accountMode==='admin'?'केवल अधिकृत Admin Email और Password से Login करें।':'अपने Email और Password से Login करें।');
+  $('fullName').classList.toggle('hidden', !signup || accountMode==='admin');
+  $('fullName').required = signup && accountMode==='student';
+  $('email').required = true;
+  $('password').autocomplete = signup ? 'new-password' : 'current-password';
+  $('password').placeholder = signup ? 'कम से कम 8 अक्षर का पासवर्ड' : 'अपना पासवर्ड';
+  $('password').minLength = signup ? 8 : 1;
+  $('submitAuth').textContent = accountMode==='admin' ? 'Admin Login' : (signup?'Create Student Account':'Student Login');
+  $('switchText').textContent = signup ? 'पहले से अकाउंट है?' : 'नया अकाउंट बनाना चाहते हैं?';
+  $('switchMode').textContent = signup ? 'Login करें' : 'Sign Up करें';
+  $('forgotPassword').classList.toggle('hidden', signup || accountMode==='admin');
+  status('');
+}
+
+async function isAdmin(user){
+  if(!user || user.id !== ADMIN_UID) return false;
+  const {data,error}=await supabase.rpc('is_pnk_admin');
+  if(error) throw new Error('Admin सुरक्षा जाँच पूरी नहीं हुई: '+error.message);
+  return data===true;
+}
+async function saveProfile(user, fullName){
+  const payload={user_id:user.id, full_name:(fullName || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Student').trim()};
+  const {error}=await supabase.from('student_profiles').upsert(payload,{onConflict:'user_id'});
+  if(error) throw new Error('Profile सेव नहीं हुआ: '+error.message);
+  return payload.full_name;
+}
+function setAccountUI(user, role, name){
+  document.body.classList.add('pnk-authenticated');
+  document.body.classList.toggle('student-authenticated', role==='student');
+  document.body.classList.toggle('admin-authenticated', role==='admin');
+  document.body.classList.toggle('pnk-admin-authenticated', role==='admin');
+  $('authForms')?.classList.add('pnk-auth-hidden');
+  $('userPanel')?.classList.add('pnk-user-visible');
+  $('userName').textContent = 'Welcome, '+name;
+  $('userEmail').textContent = user.email || '';
+  $('loginRoleMessage').textContent = role==='admin' ? 'Administrator' : 'Student Login';
+  $('currentUid').textContent=user.id;
+  $('adminDocStatus').textContent=role==='admin'?'Verified Admin':'Student';
+  $('studentAvatar').textContent=(name||'S').trim().charAt(0).toUpperCase();
+  $('pnkAccountWelcome').textContent=name;
+  $('pnkAccountEmail').textContent=user.email||'';
+  $('pnkAccountRole').textContent=role==='admin'?'Admin Account':'Student Account';
+  $('pnkStudentAccountLinks').style.display=role==='admin'?'none':'grid';
+  $('pnkAdminAccountLinks').style.display=role==='admin'?'grid':'none';
+  $('studentPanel').style.display=role==='student'?'block':'none';
+  $('adminDashboard').hidden=role!=='admin';
+  $('adminDashboard').style.display=role==='admin'?'block':'none';
+  $('headerAuthButton')?.classList.add('hidden');
+  $('headerProfileButton')?.classList.remove('hidden');
+  $('headerLogoutButton')?.classList.remove('hidden');
+  $('logoutBtn')?.classList.remove('hidden');
+  if(role==='student') $('fullName').value=name;
+}
+async function handleSession(session){
+  if(!session?.user){ clearAccountUI(); return; }
+  const user=session.user;
+  try{
+    const admin=await isAdmin(user);
+    if(admin){ setAccountUI(user,'admin',user.user_metadata?.full_name || 'Admin'); return; }
+    const {data,error}=await supabase.from('student_profiles').select('full_name').eq('user_id',user.id).maybeSingle();
+    if(error) throw new Error('Student profile लोड नहीं हुआ: '+error.message);
+    const name=data?.full_name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Student';
+    if(!data?.full_name) await saveProfile(user,name);
+    setAccountUI(user,'student',name);
+  }catch(err){
+    console.error('PNK auth session:',err);
+    status(err.message || 'Account verification failed.',true);
+    await supabase.auth.signOut();
+    clearAccountUI();
+  }
+}
+function clearAccountUI(){
+  document.body.classList.remove('pnk-authenticated','student-authenticated','admin-authenticated','pnk-admin-authenticated');
+  $('authForms')?.classList.remove('pnk-auth-hidden');
+  $('userPanel')?.classList.remove('pnk-user-visible');
+  $('studentPanel').style.display='none';
+  $('adminDashboard').hidden=true;
+  $('adminDashboard').style.display='none';
+  $('headerAuthButton')?.classList.remove('hidden');
+  $('headerProfileButton')?.classList.add('hidden');
+  $('headerLogoutButton')?.classList.add('hidden');
+  $('logoutBtn')?.classList.add('hidden');
+  $('pnkStudentAccountLinks').style.display='grid';
+  $('pnkAdminAccountLinks').style.display='none';
+}
+
+$('studentModeBtn')?.addEventListener('click',()=>setMode('student'));
+$('adminModeBtn')?.addEventListener('click',()=>setMode('admin'));
+$('switchMode')?.addEventListener('click',()=>{
+  if(accountMode==='admin') return;
+  setAuthMode(authMode==='login'?'signup':'login');
+});
+$('emailMethodBtn')?.addEventListener('click',()=>{
+  $('emailMethodBtn').classList.add('active'); $('phoneMethodBtn')?.classList.remove('active');
+  $('emailLoginFields').classList.remove('hidden'); $('phoneLoginFields').classList.add('hidden');
+});
+$('phoneMethodBtn')?.addEventListener('click',()=>{
+  status('मोबाइल OTP अभी सक्रिय नहीं है। कृपया Email और Password से Login करें।',true);
+  $('emailMethodBtn')?.click();
+});
+$('authForm')?.addEventListener('submit',async event=>{
+  event.preventDefault(); event.stopPropagation();
+  const email=$('email').value.trim().toLowerCase();
+  const password=$('password').value;
+  const fullName=$('fullName').value.trim();
+  if(!email || !password){status('Email और Password भरें।',true);return;}
+  if(accountMode==='student' && authMode==='signup' && !fullName){status('अपना पूरा नाम भरें।',true);return;}
+  if(accountMode==='student' && authMode==='signup' && password.length<8){status('पासवर्ड कम से कम 8 अक्षर का रखें।',true);return;}
+  setBusy(true); status('कृपया प्रतीक्षा करें…');
+  try{
+    if(authMode==='signup' && accountMode==='student'){
+      const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:location.origin+location.pathname+'#account'}});
+      if(error) throw error;
+      if(data.session) await handleSession(data.session);
+      else status('Signup सफल! अपने Email में confirmation link खोलें। पुष्टि के बाद वापस वेबसाइट पर Login करें।');
+    }else{
+      const {data,error}=await supabase.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      if(accountMode==='admin'){
+        if(data.user.id!==ADMIN_UID){await supabase.auth.signOut();throw new Error('यह अकाउंट Admin के रूप में अधिकृत नहीं है।');}
+        await handleSession(data.session);
+        if(!document.body.classList.contains('pnk-admin-authenticated')) throw new Error('Admin verification failed.');
+      }else await handleSession(data.session);
+      status('Login सफल।');
     }
-  }, true);
-  document.addEventListener('click', function (event) {
-    const target = event.target.closest('button, a');
-    if (!target) return;
-    const text = (target.textContent || '').trim().toLowerCase();
-    const id = (target.id || '').toLowerCase();
-    const backendAction = /login|sign up|otp|upload pdf|save notes|save banner|save subscription|save mock|save study structure|refresh student|save test|email reset|link email|send otp|verify otp/.test(text)
-      || /auth|otp|upload|savebanner|saveplan|savetest|studentlist|admin/.test(id);
-    if (backendAction && !target.closest('#adminDashboard')) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      const msg = document.getElementById('authMessage') || document.getElementById('pnkProfileMessage');
-      if (msg) msg.textContent = note;
-      else alert(note);
-    }
-  }, true);
-})();
+  }catch(error){console.error(error);status(error.message||'Login/Signup पूरा नहीं हुआ।',true);}
+  finally{setBusy(false);}
+});
+$('forgotPassword')?.addEventListener('click',async()=>{
+  const email=$('email').value.trim().toLowerCase();
+  if(!email){status('पहले Email Address भरें।',true);return;}
+  setBusy(true);
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#account'});
+  setBusy(false);
+  status(error?error.message:'यदि यह Email registered है, तो Password Reset link भेजा जाएगा।',!!error);
+});
+$('logoutBtn')?.addEventListener('click',async()=>{
+  const {error}=await supabase.auth.signOut();
+  if(error){status(error.message,true);return;}
+  clearAccountUI(); setMode('student'); setAuthMode('login'); status('Logout हो गया।'); showAccountPage();
+});
+$('headerLogoutButton')?.addEventListener('click',async()=>$('logoutBtn')?.click());
+window.handleHeaderAuth=showAccountPage;
+window.pnkOpenStudentProfile=showAccountPage;
+window.pnkSupabaseGetSession=()=>supabase.auth.getSession();
+
+supabase.auth.onAuthStateChange((_event,session)=>{
+  // Defer network work outside the auth callback to avoid locking the auth client.
+  setTimeout(()=>handleSession(session),0);
+});
+const {data:{session},error:sessionError}=await supabase.auth.getSession();
+if(sessionError) console.warn(sessionError);
+if(session) await handleSession(session); else clearAccountUI();
+setMode('student'); setAuthMode('login');
+})().catch(error => {
+  console.error('PNK Supabase initialization failed:', error);
+  const msg = document.getElementById('pnkSupabaseAuthMessage');
+  if (msg) { msg.textContent = 'Login सिस्टम शुरू नहीं हो पाया: ' + (error.message || 'कृपया पेज refresh करें।'); msg.style.color = '#b42318'; }
+});
 </script>
 
 </body></html>
