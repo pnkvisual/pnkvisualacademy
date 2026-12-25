@@ -2914,7 +2914,7 @@ setMode('student'); setAuthMode('login');
     const {data,error}=await db().functions.invoke('pnk-academy-manager',{
       method:'POST',headers:{Authorization:'Bearer '+token},body:payload
     });
-    if(error)throw new Error(error.message||'Backend request असफल हुआ।');
+    if(error){let detail=error.message||'Backend request असफल हुआ।';try{const ctx=error.context;if(ctx&&typeof ctx.clone==='function'){const body=await ctx.clone().json();if(body?.message)detail=body.message;}}catch(_){}throw new Error(detail);}
     if(!data?.success)throw new Error(data?.message||'Backend ने अनुरोध स्वीकार नहीं किया।');
     return data;
   }
@@ -2993,7 +2993,7 @@ setMode('student'); setAuthMode('login');
       const row={title:$('noteTitle').value.trim(),description,subject:$('noteSubject').value,category:$('noteExam').value,storage_path:path,preview_storage_path:null,preview_pages:Math.max(1,Math.min(10,pages)),access_type:access,price:access==='premium'?Number($('notePrice').value||0):0,is_published:true};
       try{await managerRequest({action:'admin_save_pdf',...row});}
       catch(saveError){await db().storage.from(bucket).remove([path]);throw saveError;}
-      form.reset();$('notePreviewPages').value='5';$('noteAccessDays').value='30';
+      HTMLFormElement.prototype.reset.call(form);$('notePreviewPages').value='5';$('noteAccessDays').value='30';
       msg('notesMessage','PDF सफलतापूर्वक Upload हुई और Notes में सेव हो गई।');await loadNotes();
     }catch(e){console.error('PDF upload:',e);msg('notesMessage','Upload नहीं हुआ: '+e.message,true);}
     finally{setBusy(form,false);}
@@ -3007,7 +3007,7 @@ setMode('student'); setAuthMode('login');
       if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url))throw new Error('सही YouTube URL डालें।');
       const description=[`Exam: ${$('videoExam').value}`,$('videoDescription').value.trim()].filter(Boolean).join('\n\n');
       await managerRequest({action:'admin_save_video',title:$('videoTitle').value.trim(),description,subject:$('videoSubject').value,chapter:$('videoChapter').value.trim(),video_url:url,is_published:true,display_order:0});
-      form.reset();msg('videoMessage','YouTube Video सेव हो गया।');await loadVideos();
+      HTMLFormElement.prototype.reset.call(form);msg('videoMessage','YouTube Video सेव हो गया।');await loadVideos();
     }catch(e){console.error('Video save:',e);msg('videoMessage','Video सेव नहीं हुआ: '+e.message,true);}
     finally{setBusy(form,false);}
   }
@@ -3028,7 +3028,7 @@ setMode('student'); setAuthMode('login');
         return {question_text:JSON.stringify({hi,en,section:q.section||''}),options:{hi:optsHi,en:optsEn},correct_answer:String(correct),explanation:JSON.stringify({hi:q.explanationHi??q.explanation??'',en:q.explanationEn??''})};
       });
       await managerRequest({action:'admin_save_test',title:$('testTitle').value.trim(),subject:$('testSubject').value.trim(),description,duration_minutes:Number($('testDurationMinutes').value||0),access_type:access,price:access==='premium'?Number($('testPrice').value||0):0,is_published:$('testPublishStatus').value==='true',questions:edgeQuestions});
-      form.reset();msg('testMessage','Test और '+rows.length+' Questions Supabase में सेव हो गए।');
+      HTMLFormElement.prototype.reset.call(form);msg('testMessage','Test और '+edgeQuestions.length+' Questions Supabase में सेव हो गए।');
       await loadTests();
     }catch(e){console.error('Test save:',e);msg('testMessage','Test सेव नहीं हुआ: '+e.message,true);}
     finally{setBusy(form,false);}
