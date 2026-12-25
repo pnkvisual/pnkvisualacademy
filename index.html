@@ -2966,15 +2966,15 @@ setMode('student'); setAuthMode('login');
   window.pnkLoadAdminStudents=async function(){
     const box=$('adminStudentsList'); if(!box)return;
     try{requireAdmin();box.textContent='Students लोड हो रहे हैं…';
-      const {data,error}=await db().from('student_profiles').select('user_id,full_name,created_at').order('created_at',{ascending:false}).limit(200);
-      if(error)throw error;
-      if(!data?.length){box.textContent='अभी कोई Student Profile नहीं मिली।';return;}
-      box.innerHTML=data.map(s=>`<div style="padding:10px 0;border-bottom:1px solid #e5e7eb"><b>${esc(s.full_name||'Student')}</b><div class="tiny">UID: ${esc(s.user_id)} • ${s.created_at?new Date(s.created_at).toLocaleDateString():''}</div></div>`).join('');
+      const result=await managerRequest({action:'admin_list_students'});
+      const students=result.students||[];
+      if(!students.length){box.textContent='अभी कोई Student Profile नहीं मिली।';return;}
+      box.innerHTML=students.map(s=>`<div style="padding:10px 0;border-bottom:1px solid #e5e7eb"><b>${esc(s.full_name||'Student')}</b><div class="tiny">UID: ${esc(s.user_id)} • ${s.created_at?new Date(s.created_at).toLocaleDateString():''}</div></div>`).join('');
     }catch(e){box.textContent='Student list लोड नहीं हुई: '+e.message;}
   };
 
   async function uploadNotes(event){
-    event.preventDefault(); const form=event.currentTarget; setBusy(form,true);
+    event.preventDefault(); const form=event.target; setBusy(form,true);
     try{
       requireAdmin();
       const file=$('pdfFile')?.files?.[0];
@@ -2991,8 +2991,8 @@ setMode('student'); setAuthMode('login');
       const chapter=$('noteChapter').value.trim();
       const description=[chapter?`Chapter: ${chapter}`:'',$('noteDescription').value.trim()].filter(Boolean).join('\n\n');
       const row={title:$('noteTitle').value.trim(),description,subject:$('noteSubject').value,category:$('noteExam').value,storage_path:path,preview_storage_path:null,preview_pages:Math.max(1,Math.min(10,pages)),access_type:access,price:access==='premium'?Number($('notePrice').value||0):0,is_published:true};
-      const {error:dbErr}=await db().from('academy_pdfs').insert(row);
-      if(dbErr){await db().storage.from(bucket).remove([path]);throw dbErr;}
+      try{await managerRequest({action:'admin_save_pdf',...row});}
+      catch(saveError){await db().storage.from(bucket).remove([path]);throw saveError;}
       form.reset();$('notePreviewPages').value='5';$('noteAccessDays').value='30';
       msg('notesMessage','PDF सफलतापूर्वक Upload हुई और Notes में सेव हो गई।');await loadNotes();
     }catch(e){console.error('PDF upload:',e);msg('notesMessage','Upload नहीं हुआ: '+e.message,true);}
@@ -3000,20 +3000,20 @@ setMode('student'); setAuthMode('login');
   }
 
   async function saveVideo(event){
-    event.preventDefault();const form=event.currentTarget;setBusy(form,true);
+    event.preventDefault();const form=event.target;setBusy(form,true);
     try{
       requireAdmin();
       const url=$('youtubeUrl').value.trim();
       if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url))throw new Error('सही YouTube URL डालें।');
       const description=[`Exam: ${$('videoExam').value}`,$('videoDescription').value.trim()].filter(Boolean).join('\n\n');
-      const {error}=await db().from('academy_videos').insert({title:$('videoTitle').value.trim(),description,subject:$('videoSubject').value,chapter:$('videoChapter').value.trim(),video_url:url,is_published:true,display_order:0});
-      if(error)throw error;form.reset();msg('videoMessage','YouTube Video सेव हो गया।');await loadVideos();
+      await managerRequest({action:'admin_save_video',title:$('videoTitle').value.trim(),description,subject:$('videoSubject').value,chapter:$('videoChapter').value.trim(),video_url:url,is_published:true,display_order:0});
+      form.reset();msg('videoMessage','YouTube Video सेव हो गया।');await loadVideos();
     }catch(e){console.error('Video save:',e);msg('videoMessage','Video सेव नहीं हुआ: '+e.message,true);}
     finally{setBusy(form,false);}
   }
 
   async function saveTest(event){
-    event.preventDefault();const form=event.currentTarget;setBusy(form,true);
+    event.preventDefault();const form=event.target;setBusy(form,true);
     let testId=null;
     try{
       requireAdmin();
@@ -3021,17 +3021,13 @@ setMode('student'); setAuthMode('login');
       if(!Array.isArray(questions)||!questions.length)throw new Error('कम से कम एक Question डालें।');
       const access=$('testAccess').value==='premium'?'premium':$('testAccess').value;
       const description=[`Exam: ${$('testExam').value}`,`Type: ${$('testKind').value}`,`Chapter: ${$('testChapter').value.trim()}`].join('\n');
-      const {data:test,error:testErr}=await db().from('academy_tests').insert({title:$('testTitle').value.trim(),subject:$('testSubject').value.trim()||null,description,duration_minutes:Number($('testDurationMinutes').value||0),access_type:access,price:access==='premium'?Number($('testPrice').value||0):0,is_published:$('testPublishStatus').value==='true'}).select('id').single();
-      if(testErr)throw testErr;testId=test.id;
-      const rows=questions.map((q,i)=>{
+      const edgeQuestions=questions.map((q)=>{
         const hi=q.questionHi??q.question??q.questionText??'';const en=q.questionEn??'';
         const optsHi=q.optionsHi??q.options??[];const optsEn=q.optionsEn??[];
-        const opts={hi:optsHi,en:optsEn};
         const correct=Number.isInteger(q.correctIndex)?String(q.correctIndex):(q.correct_answer??q.correctAnswer??'');
-        return {test_id:testId,question_text:JSON.stringify({hi,en,section:q.section||''}),options:opts,correct_answer:correct,explanation:JSON.stringify({hi:q.explanationHi??q.explanation??'',en:q.explanationEn??''}),display_order:i+1};
+        return {question_text:JSON.stringify({hi,en,section:q.section||''}),options:{hi:optsHi,en:optsEn},correct_answer:String(correct),explanation:JSON.stringify({hi:q.explanationHi??q.explanation??'',en:q.explanationEn??''})};
       });
-      const {error:qErr}=await db().from('academy_test_questions').insert(rows);
-      if(qErr){await db().from('academy_tests').delete().eq('id',testId);throw qErr;}
+      await managerRequest({action:'admin_save_test',title:$('testTitle').value.trim(),subject:$('testSubject').value.trim(),description,duration_minutes:Number($('testDurationMinutes').value||0),access_type:access,price:access==='premium'?Number($('testPrice').value||0):0,is_published:$('testPublishStatus').value==='true',questions:edgeQuestions});
       form.reset();msg('testMessage','Test और '+rows.length+' Questions Supabase में सेव हो गए।');
       await loadTests();
     }catch(e){console.error('Test save:',e);msg('testMessage','Test सेव नहीं हुआ: '+e.message,true);}
@@ -3065,10 +3061,10 @@ setMode('student'); setAuthMode('login');
       if(studentOpen){const result=await managerRequest({action:'get_pdf_url',pdf_id:studentOpen.dataset.studentOpenPdf});window.open(result.signed_url,'_blank','noopener,noreferrer');return;}
       if(studentOpenEbook){const result=await managerRequest({action:'get_ebook_url',ebook_id:studentOpenEbook.dataset.studentOpenEbook});window.open(result.signed_url,'_blank','noopener,noreferrer');return;}
       requireAdmin();
-      if(delVideo){if(!confirm('यह Video हटाएँ?'))return;const {error}=await db().from('academy_videos').delete().eq('id',delVideo.dataset.deleteVideo);if(error)throw error;await loadVideos();}
-      if(delNote){if(!confirm('यह PDF Note और Storage फाइल हटाएँ?'))return;const {data:n,error}=await db().from('academy_pdfs').select('id,storage_path,access_type').eq('id',delNote.dataset.deleteNote).single();if(error)throw error;const bucket=n.access_type==='premium'?'academy-premium-pdfs':'academy-free-pdfs';const {error:rm}=await db().storage.from(bucket).remove([n.storage_path]);if(rm)throw rm;const {error:dr}=await db().from('academy_pdfs').delete().eq('id',n.id);if(dr)throw dr;await loadNotes();}
+      if(delVideo){if(!confirm('यह Video हटाएँ?'))return;await managerRequest({action:'admin_delete_video',video_id:delVideo.dataset.deleteVideo});await loadVideos();}
+      if(delNote){if(!confirm('यह PDF Note और Storage फाइल हटाएँ?'))return;await managerRequest({action:'admin_delete_pdf',pdf_id:delNote.dataset.deleteNote});await loadNotes();}
       if(openNote){const result=await managerRequest({action:'get_pdf_url',pdf_id:openNote.dataset.openNote});window.open(result.signed_url,'_blank','noopener,noreferrer');}
-      if(delTest){if(!confirm('यह Test और उसके Questions हटाएँ?'))return;const {error:q}=await db().from('academy_test_questions').delete().eq('test_id',delTest.dataset.deleteTest);if(q)throw q;const {error:t}=await db().from('academy_tests').delete().eq('id',delTest.dataset.deleteTest);if(t)throw t;await loadTests();}
+      if(delTest){if(!confirm('यह Test और उसके Questions हटाएँ?'))return;await managerRequest({action:'admin_delete_test',test_id:delTest.dataset.deleteTest});await loadTests();}
     }catch(e){alert('कार्य पूरा नहीं हुआ: '+e.message);}
   });
 
