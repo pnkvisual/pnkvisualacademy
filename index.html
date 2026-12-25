@@ -2605,9 +2605,13 @@ function setMode(mode){
   $('studentModeBtn')?.classList.toggle('active', mode==='student');
   $('adminModeBtn')?.classList.toggle('admin-active', mode==='admin');
   $('modeLabel').textContent = mode==='admin' ? 'Admin Login' : 'Student Account';
-  if(mode==='admin') setAuthMode('login');
+  // Always rebuild the form when switching roles so stale Admin fields never
+  // remain visible in Student mode (and vice versa).
+  setAuthMode('login');
   $('email').value=''; $('password').value=''; $('fullName').value='';
   $('password').type='password';
+  $('email').setCustomValidity('');
+  $('password').setCustomValidity('');
   status('');
 }
 function setAuthMode(mode){
@@ -2623,10 +2627,10 @@ function setAuthMode(mode){
   $('email').type = 'email';
   $('email').inputMode = 'email';
   $('email').autocomplete = accountMode==='admin' ? 'username' : 'email';
-  $('email').placeholder = accountMode==='admin' ? 'Admin Login ID (Email)' : 'name@example.com';
-  $('loginIdLabel').textContent = accountMode==='admin' ? 'Admin Login ID' : 'Email Address';
-  $('pnkLoginIdHint').textContent = accountMode==='admin' ? 'अपना निर्धारित Admin email ID डालें।' : 'अपना रजिस्टर्ड Email Address डालें।';
-  $('passwordLabel').textContent = accountMode==='admin' ? 'Admin Password' : 'Password';
+  $('email').placeholder = accountMode==='admin' ? 'Admin Email Address' : 'name@example.com';
+  $('loginIdLabel').textContent = accountMode==='admin' ? 'Admin Email Address' : 'Email Address';
+  $('pnkLoginIdHint').textContent = accountMode==='admin' ? 'अपना registered Admin email address डालें।' : 'अपना registered Student email address डालें।';
+  $('passwordLabel').textContent = accountMode==='admin' ? 'Admin Password' : 'Student Password';
   $('password').autocomplete = signup ? 'new-password' : 'current-password';
   $('password').inputMode = accountMode==='admin' ? 'text' : 'numeric';
   $('password').maxLength = accountMode==='admin' ? 128 : 6;
@@ -2663,7 +2667,7 @@ async function verifyUserWithEdgeFunction(user){
   const {data,error}=await supabase.functions.invoke('pnk-academy-manager',{
     method:'POST',
     headers:{Authorization:'Bearer '+session.access_token},
-    body:{}
+    body:{action:'verify'}
   });
 
   if(error){
@@ -2677,14 +2681,12 @@ async function verifyUserWithEdgeFunction(user){
 }
 
 async function isAdmin(user){
-  // Students do not need an admin-role lookup. This avoids an unnecessary
-  // Edge Function/RPC call during every student login.
-  if(!user || user.id !== ADMIN_UID) return false;
-
-  // For the configured admin only, require BOTH the server-side database
-  // allow-list and the configured UID to match before showing Admin Dashboard.
+  // The server-side app_admins table is the source of truth.
+  // Do not rely on a stale hard-coded UID: that caused authorized admins
+  // to be treated as ordinary students when the UID changed.
+  if(!user) return false;
   const verification = await verifyUserWithEdgeFunction(user);
-  return verification.role === 'admin' && verification.user_id === ADMIN_UID;
+  return verification.role === 'admin' && verification.user_id === user.id;
 }
 async function saveProfile(user, fullName){
   const payload={user_id:user.id, full_name:(fullName || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Student').trim()};
@@ -2782,7 +2784,7 @@ $('authForm')?.addEventListener('submit',async event=>{
   const password=$('password').value;
   const fullName=$('fullName').value.trim();
   if(!loginId || !password){status('सभी जरूरी जानकारी भरें।',true);return;}
-  if(!/^\S+@\S+\.\S+$/.test(email)){status(accountMode==='admin'?'कृपया सही Admin Login ID (Email) डालें।':'कृपया सही Email Address डालें।',true);return;}
+  if(!/^\S+@\S+\.\S+$/.test(email)){status(accountMode==='admin'?'कृपया सही Admin Email Address डालें।':'कृपया सही Email Address डालें।',true);return;}
   if(accountMode==='student' && !/^\d{6}$/.test(password)){status('पासवर्ड ठीक 6 अंकों का होना चाहिए।',true);return;}
   if(accountMode==='student' && authMode==='signup' && !fullName){status('अपना पूरा नाम भरें।',true);return;}
   setBusy(true); status('कृपया प्रतीक्षा करें…');
@@ -2800,26 +2802,27 @@ $('authForm')?.addEventListener('submit',async event=>{
       const {data,error}=await supabase.auth.signInWithPassword({email,password});
       if(error || !data?.user){throw new Error('INVALID_LOGIN');}
       if(accountMode==='admin'){
-        // Admin access requires both the fixed Admin UID and the private database allow-list.
-        if(data.user.id!==ADMIN_UID){await supabase.auth.signOut();throw new Error('INVALID_LOGIN');}
+        // Admin access is granted only by the server-side admin allow-list.
         const isAllowed=await isAdmin(data.user);
         if(!isAllowed){await supabase.auth.signOut();throw new Error('INVALID_LOGIN');}
         await handleSession(data.session);
         if(!document.body.classList.contains('pnk-admin-authenticated')) throw new Error('INVALID_LOGIN');
       }else{
-        // An Admin account must not enter through the Student Login screen.
-        let adminAccount=false;
-        if(data.user.id===ADMIN_UID){
-          adminAccount=await isAdmin(data.user);
-        }
+        // Prevent any server-authorized Admin account from entering Student mode.
+        const adminAccount=await isAdmin(data.user);
         if(adminAccount){await supabase.auth.signOut();throw new Error('INVALID_LOGIN');}
         await handleSession(data.session);
       }
       status('Login सफल।');
     }
   }catch(error){
-    console.warn('PNK authentication attempt rejected.');
-    status(authMode==='signup' ? (error.message==='INVALID_LOGIN'?'अकाउंट नहीं बन पाया। जानकारी जाँचें या बाद में कोशिश करें।':(error.message||'Signup पूरा नहीं हुआ।')) : 'Invalid login details.',true);
+    console.warn('PNK authentication attempt rejected:', error);
+    const message = error.message==='INVALID_LOGIN'
+      ? (accountMode==='admin'
+          ? 'यह Admin अकाउंट अधिकृत नहीं है। Admin email/password और server-side Admin permission जाँचें।'
+          : 'यह Admin अकाउंट है। कृपया Admin Login चुनें।')
+      : (error.message || 'Login पूरा नहीं हुआ। कृपया दोबारा कोशिश करें।');
+    status(authMode==='signup' ? (error.message==='INVALID_LOGIN'?'अकाउंट नहीं बन पाया। '+message:message) : message,true);
   }finally{setBusy(false);}
 });
 $('forgotPassword')?.addEventListener('click',async()=>{
