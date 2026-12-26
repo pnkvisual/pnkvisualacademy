@@ -2881,13 +2881,16 @@ setMode('student'); setAuthMode('login');
         const hi= data.hi.every(Boolean),en=data.en.every(Boolean);
         if(mode==='hi'&&!hi)throw new Error('Options के लिए Hindi के A-D चारों विकल्प भरें।');
         if(mode==='en'&&!en)throw new Error('Options के लिए English के A-D चारों विकल्प भरें।');
-        if(mode==='both'&&(!hi||!en))throw new Error('Both Options के लिए Hindi और English के A-D विकल्प भरें।');
-        if(mode==='auto'&&!hi&&!en)throw new Error('A-D के चारों विकल्प एक भाषा में भरें।');
+        // Both means show/allow both language fields; it does NOT require both.
+        // Each A-D option must be present in at least one language.
+        if(mode==='both'&&!data.hi.every((v,i)=>v||data.en[i]))throw new Error('Both मोड में A-D का हर विकल्प कम-से-कम एक भाषा में भरें।');
+        if(mode==='auto'&&!data.hi.every((v,i)=>v||data.en[i]))throw new Error('A-D के चारों विकल्प कम-से-कम एक भाषा में भरें।');
       }else{
         const hi=!!data.hi,en=!!data.en;
         if(mode==='hi'&&!hi)throw new Error(label+' हिंदी में भरें।');
         if(mode==='en'&&!en)throw new Error(label+' English में भरें।');
-        if(mode==='both'&&(!hi||!en))throw new Error(label+' दोनों भाषाओं में भरें।');
+        // Both allows Hindi, English, or both. The second language is optional.
+        if(mode==='both'&&!hi&&!en)throw new Error(label+' हिंदी या English में से कम-से-कम एक भाषा में भरें।');
         if(mode==='auto'&&!hi&&!en)throw new Error(label+' कम-से-कम एक भाषा में भरें।');
       }
     }
