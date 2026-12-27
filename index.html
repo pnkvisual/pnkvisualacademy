@@ -151,7 +151,7 @@ body.student-authenticated #headerProfileButton,body.admin-authenticated #header
 <div class="student-welcome"><div class="student-avatar" id="studentAvatar">S</div><div><h3 id="userName">Welcome, Student</h3><p id="userEmail"></p><p id="loginRoleMessage"></p></div></div><div class="debug" style="display:none" aria-hidden="true"><span id="currentUid">—</span><span id="adminDocStatus">Checking...</span></div><div id="studentPanel" style="display:none"><h3 class="student-dashboard-title">आपकी पढ़ाई</h3><div class="student-tools"><button class="btn btn-soft" onclick="showPage('smart-study')">📚 Visual PDF Library</button><button class="btn btn-soft" onclick="showPage('tests')">📝 Practice Test</button><button class="btn btn-soft" onclick="showPage('smart-study')">▶️ Video Classes</button></div><div class="note"><b>आपकी Test History</b><div id="studentResults"><span class="tiny">आपकी Test History लोड हो रही है...</span></div></div><div class="admin-box" id="existingPhoneLinkBox"><h3>मोबाइल नंबर लिंक करें</h3><p class="muted">अगर आपने पहले Email Address से अकाउंट बनाया है, तो मोबाइल सत्यापित करके उसी अकाउंट से जोड़ें।</p><div class="phone-input-wrap"><span class="phone-prefix">+91</span><input type="tel" id="accountPhoneNumber" placeholder="10 अंकों का मोबाइल नंबर" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div><button type="button" class="btn btn-blue" id="accountSendOtp">मोबाइल लिंक करने के लिए OTP भेजें</button><input type="text" id="accountPhoneOtp" class="hidden" placeholder="6 अंकों का OTP" inputmode="numeric" maxlength="6"><button type="button" class="btn btn-blue hidden" id="accountVerifyOtp">OTP Verify करके मोबाइल लिंक करें</button><div id="account-recaptcha-container"></div><p class="muted" id="accountPhoneMessage"></p></div><div class="admin-box" id="existingEmailLinkBox"><h3>Email Address भी जोड़ें</h3><p class="muted">मोबाइल से बने इसी अकाउंट में Email Address और पासवर्ड जोड़ें, ताकि दोनों तरीकों से उसी अकाउंट में Login हो सके।</p><input type="email" id="accountEmail" placeholder="अपना Email Address एड्रेस" autocomplete="email"><input type="password" id="accountEmailPassword" placeholder="कम से कम 6 अक्षर का पासवर्ड" minlength="6" autocomplete="new-password"><button type="button" class="btn btn-blue" id="accountLinkEmail">Email Address इस अकाउंट से जोड़ें</button><p class="muted" id="accountEmailMessage"></p></div></div><div id="adminDashboard" hidden aria-hidden="true"><div class="admin-heading"><h2>Admin Dashboard</h2><p>PNK Visual Academy Website Management</p></div><section class="admin-box pnk-banner-admin" id="adminBannerSection"><h3>🏷️ Homepage Promotion Banner</h3><p class="muted">Homepage पर दिखने वाले ऑफर/घोषणा को यहाँ से बदलें।</p><label class="pnk-banner-enable"><input type="checkbox" id="pnkBannerEnabled"> Banner चालू रखें</label><label>Banner Heading<input id="pnkBannerTitle" type="text" maxlength="120" placeholder="उदाहरण: नया बैच शुरू हो गया है"></label><label>Promotion Text<textarea id="pnkBannerText" rows="3" maxlength="500" placeholder="ऑफर या कोर्स की जानकारी लिखें"></textarea></label><label>Image URL (वैकल्पिक)<input id="pnkBannerImageUrl" type="url" placeholder="https://..."></label><label>Button Text (वैकल्पिक)<input id="pnkBannerButtonText" type="text" maxlength="40" placeholder="अभी देखें"></label><label>Button Link (वैकल्पिक)<input id="pnkBannerButtonLink" type="text" placeholder="#membership या पूरा URL"></label><div class="pnk-banner-admin-actions"><button type="button" class="btn btn-blue" id="pnkSaveBanner">Save Banner</button><button type="button" class="btn btn-soft" id="pnkPreviewBanner">Preview</button></div><p id="pnkBannerStatus" class="muted" role="status">यह केवल Frontend Preview है। ऑनलाइन सेव करने की सुविधा अभी बंद है।</p></section><p class="note">Security: Admin access is granted only when Supabase integration: PDF Upload, Manage Notes, Video Management, Student List और Test Save के लिए कनेक्शन जोड़ा गया है। अन्य Website Settings और Premium Payment / Student Entitlement की अलग जाँच व Integration बाकी है।</p><div class="admin-stats admin-nav-grid"><button type="button" class="admin-stat" onclick="pnkOpenAdminSection('adminVideosSection')"><b>🎬 Free Videos</b><small>वीडियो जोड़ें और Manage करें</small></button><button type="button" class="admin-stat" onclick="pnkOpenAdminSection('adminNotesSection')"><b>📄 Study Notes</b><small>PDF जोड़ें और Manage करें</small></button><button type="button" class="admin-stat" onclick="pnkOpenAdminSection('adminEbooksSection')"><b>📚 eBook Library</b><small>eBook जोड़ें और Manage करें</small></button><button type="button" class="admin-stat" onclick="pnkOpenAdminSection('adminStudentsSection')"><b>👨‍🎓 Students</b><small>विद्यार्थियों की सूची देखें</small></button><button type="button" class="admin-stat" onclick="pnkOpenAdminSection('adminTestsSection')"><b>📝 Online Tests</b><small>टेस्ट जोड़ें और Manage करें</small></button></div><div class="admin-box"><h3>🎛️ Mock Test Homepage & Offer Settings</h3><p class="muted">Homepage पर Subject-wise Mock, Full Mock और Offer कार्ड का शीर्षक/विवरण Admin यहाँ से नियंत्रित करेगा।</p><form id="mockHubSettingsForm"><div class="admin-settings-grid"><label>Subject-wise कार्ड का Full Name<input id="hubSubjectTitle" value="Subject-wise Mock Test" required></label><label>Subject-wise विवरण<input id="hubSubjectText" value="Free और Paid Subject Tests"></label><label>Full Mock कार्ड का Full Name<input id="hubFullTitle" value="Full Mock Test" required></label><label>Full Mock विवरण<input id="hubFullText" value="Exam-wise Full Mock Tests"></label><label>Subject-wise Homepage Button Text<input id="hubSubjectButtonLabel" value="Subject-wise Mock Test"></label><label>Subject-wise Button Description<input id="hubSubjectButtonDesc" value="Free और Paid Subject Tests"></label><label>Full Mock Homepage Button Text<input id="hubFullButtonLabel" value="Full Mock Test"></label><label>Full Mock Button Description<input id="hubFullButtonDesc" value="Exam-wise Full Mock Tests"></label><label>Free Test Badge Text<input id="hubFreeBadgeLabel" value="FREE TEST"></label><label>Paid Test Badge Text<input id="hubPaidBadgeLabel" value="PAID TEST"></label><label>Free Test Button Text<input id="hubFreeStartLabel" value="Start Test →"></label><label>Paid Test Button Text<input id="hubPaidStartLabel" value="Unlock Test"></label><label>Subject-wise Option<select id="hubSubjectVisible"><option value="true">Show</option><option value="false">Hide</option></select></label><label>Full Mock Option<select id="hubFullVisible"><option value="true">Show</option><option value="false">Hide</option></select></label><label>Offer चालू / बंद<select id="hubOfferEnabled"><option value="true">ON</option><option value="false">OFF</option></select></label><label>Offer शीर्षक<input id="hubOfferTitle" placeholder="जैसे: New Year Offer"></label><label>Offer विवरण<input id="hubOfferText" placeholder="जैसे: सभी टेस्ट पर 20% छूट"></label><label>Discount (%)<input id="hubOfferDiscount" type="number" min="0" max="100" value="0"></label><label>Offer Price (₹)<input id="hubOfferPrice" type="number" min="0" step="0.01"></label><label>Offer Start<input id="hubOfferStart" type="datetime-local"></label><label>Offer End<input id="hubOfferEnd" type="datetime-local"></label></div><button class="btn btn-blue" type="submit">Save Mock Hub & Offer Settings</button></form><p id="mockHubSettingsMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>💳 Subscription Plan Management</h3><p class="muted">Monthly, Yearly और Custom अवधि की कीमत Admin तय कर सकता है। ये कीमतें वेबसाइट पर दिखेंगी; वास्तविक भुगतान चालू करने के लिए secure payment backend अलग से जोड़ना होगा।</p><form id="learningPlanSettingsForm"><div class="admin-settings-grid"><label>Monthly Plan Name<input id="planMonthlyName" value="Monthly Membership"></label><label>Monthly Price (₹)<input id="planMonthlyPrice" type="number" min="0" step="0.01" value="0"></label><label>Yearly Plan Name<input id="planYearlyName" value="Yearly Membership"></label><label>Yearly Price (₹)<input id="planYearlyPrice" type="number" min="0" step="0.01" value="0"></label><label>Custom Plan Name<input id="planCustomName" placeholder="जैसे: 3 Months Plan"></label><label>Custom Duration (Days)<input id="planCustomDays" type="number" min="1" max="3650" value="90"></label><label>Custom Price (₹)<input id="planCustomPrice" type="number" min="0" step="0.01" value="0"></label><label>Custom Plan ON/OFF<select id="planCustomEnabled"><option value="false">OFF</option><option value="true">ON</option></select></label></div><button class="btn btn-blue" type="submit">Save Subscription Prices</button></form><p id="learningPlanSettingsMessage" class="muted" role="status"></p></div>
 <div class="admin-box" id="pnkCustomSubscriptionManager">
   <h3>💳 Custom Subscription Plans</h3>
-  <p class="muted">Admin अपनी पसंद की अवधि (दिन या महीने), कीमत और Exam Access तय कर सकता है। यह अभी केवल Plan Management है; भुगतान और विद्यार्थी Access बाद के चरण में जोड़े जाएँगे।</p>
+  <p class="muted">हर Membership Plan के लिए अवधि, कीमत, Exam Categories और eBooks / PDFs / Mock Tests का Access अलग-अलग तय करें। भुगतान और वास्तविक entitlement backend द्वारा verify होना जरूरी है।</p>
   <div class="admin-settings-grid">
     <label>Plan का नाम<input id="pnkSubPlanName" maxlength="100" placeholder="जैसे: SSC तैयारी प्लान"></label>
     <label>तैयार अवधि<select id="pnkSubDurationPreset"><option value="5">5 दिन</option><option value="10">10 दिन</option><option value="15">15 दिन</option><option value="custom">Custom अवधि</option></select></label><label>अवधि की संख्या<input id="pnkSubDurationValue" type="number" min="1" step="1" value="5"></label>
@@ -162,6 +162,15 @@ body.student-authenticated #headerProfileButton,body.admin-authenticated #header
   </div>
   <label style="display:block;margin:10px 0">विवरण (वैकल्पिक)<textarea id="pnkSubDescription" rows="2" maxlength="500" placeholder="इस प्लान के बारे में जानकारी"></textarea></label>
   <label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input id="pnkSubAllExams" type="checkbox" style="width:auto"> सभी उपलब्ध Exam Categories का Access</label>
+  <div style="margin:14px 0;padding:12px;border:1px solid #dce5ef;border-radius:10px">
+    <b>इस Plan में कौन-सा Content मिलेगा?</b>
+    <div class="admin-settings-grid" style="margin-top:8px">
+      <label style="display:flex;align-items:center;gap:8px"><input id="pnkSubIncludeEbooks" type="checkbox" checked style="width:auto"> 📚 eBooks Access ON/OFF</label>
+      <label style="display:flex;align-items:center;gap:8px"><input id="pnkSubIncludePdfs" type="checkbox" checked style="width:auto"> 📄 PDFs Access ON/OFF</label>
+      <label style="display:flex;align-items:center;gap:8px"><input id="pnkSubIncludeTests" type="checkbox" checked style="width:auto"> 📝 Mock Tests Access ON/OFF</label>
+    </div>
+    <p class="tiny">कम-से-कम एक Content Type ON रखें। Student को केवल चुने हुए Exam और ON किए गए Content का ही Membership Access मिलना चाहिए।</p>
+  </div>
   <div style="margin:10px 0">
     <b>Exam Categories चुनें</b>
     <div id="pnkSubCategoryChoices" class="admin-settings-grid" style="margin-top:8px"><span class="muted">Exam Categories लोड हो रही हैं...</span></div>
@@ -3555,7 +3564,8 @@ setMode('student'); setAuthMode('login');
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
           <div><b>${esc(p.plan_name)}</b>
             <div class="tiny">${esc(durationLabel(p))} • ${p.is_free ? 'Free' : '₹'+Number(p.price).toFixed(2)} • ${p.is_active ? 'चालू' : 'बंद'}</div>
-            <div class="tiny">Access: ${esc(names)}</div>
+            <div class="tiny">Exam Access: ${esc(names)}</div>
+            <div class="tiny">Content: ${[p.include_ebooks ? 'eBooks' : '', p.include_pdfs ? 'PDFs' : '', p.include_tests ? 'Mock Tests' : ''].filter(Boolean).join(' • ') || 'कोई Content नहीं'}</div>
             ${p.description ? `<div class="tiny">${esc(p.description)}</div>` : ''}
           </div>
           <div style="display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap">
@@ -3593,6 +3603,9 @@ setMode('student'); setAuthMode('login');
     $('pnkSubFree').value = 'true';
     $('pnkSubActive').value = 'true';
     $('pnkSubDescription').value = '';
+    $('pnkSubIncludeEbooks').checked = true;
+    $('pnkSubIncludePdfs').checked = true;
+    $('pnkSubIncludeTests').checked = true;
     $('pnkSubAllExams').checked = false;
     document.querySelectorAll('[data-pnk-sub-category]').forEach(el=>el.checked=false);
     $('pnkSubSave').textContent = 'Plan सेव करें';
@@ -3610,6 +3623,9 @@ setMode('student'); setAuthMode('login');
     $('pnkSubFree').value = String(p.is_free);
     $('pnkSubActive').value = String(p.is_active);
     $('pnkSubDescription').value = p.description || '';
+    $('pnkSubIncludeEbooks').checked = p.include_ebooks !== false;
+    $('pnkSubIncludePdfs').checked = p.include_pdfs !== false;
+    $('pnkSubIncludeTests').checked = p.include_tests !== false;
     $('pnkSubAllExams').checked = !!p.include_all_exams;
     const ids = selections.filter(s=>s.plan_id===id).map(s=>s.exam_category_id);
     document.querySelectorAll('[data-pnk-sub-category]').forEach(el=>el.checked=ids.includes(el.value));
@@ -3625,12 +3641,16 @@ setMode('student'); setAuthMode('login');
     const is_free = $('pnkSubFree').value === 'true';
     const price = Number($('pnkSubPrice').value);
     const include_all_exams = $('pnkSubAllExams').checked;
+    const include_ebooks = $('pnkSubIncludeEbooks').checked;
+    const include_pdfs = $('pnkSubIncludePdfs').checked;
+    const include_tests = $('pnkSubIncludeTests').checked;
     const category_ids = selectedCategoryIds();
     if(!plan_name) return message('Plan का नाम लिखें।', true);
     if(!Number.isInteger(duration_value) || duration_value < 1) return message('अवधि कम से कम 1 होनी चाहिए।', true);
     if(!Number.isFinite(price) || price < 0) return message('कीमत सही भरें।', true);
     if(is_free && price !== 0) return message('Free Plan की कीमत ₹0 रखें।', true);
     if(!is_free && price <= 0) return message('Paid Plan की कीमत ₹0 से अधिक रखें।', true);
+    if(!include_ebooks && !include_pdfs && !include_tests) return message('कम से कम एक Content Access ON करें।', true);
     if(!include_all_exams && category_ids.length===0) return message('कम से कम एक Exam Category चुनें या सभी Exams का विकल्प चुनें।', true);
 
     $('pnkSubSave').disabled = true;
@@ -3638,6 +3658,7 @@ setMode('student'); setAuthMode('login');
       const payload = {
         action:'save', id:editingId || undefined, plan_name, duration_value,
         duration_unit, price, is_free, include_all_exams,
+        include_ebooks, include_pdfs, include_tests,
         is_active:$('pnkSubActive').value==='true',
         description:$('pnkSubDescription').value.trim(),
         category_ids
