@@ -3730,14 +3730,52 @@ setMode('student'); setAuthMode('login');
    if(error)throw error;
    if(data?.error)throw new Error(data.error);
    const plans=Array.isArray(data?.plans)?data.plans:[];
-   if(!plans.length){box.textContent='अभी Admin ने कोई Active Membership Plan प्रकाशित नहीं किया है।';return;}
-   box.innerHTML=plans.map(p=>{
+   if(!plans.length){box.innerHTML='<div class="pnk-paid-empty"><span>🎓</span><b>अभी कोई Active Membership Plan उपलब्ध नहीं है।</b><small>Admin द्वारा प्लान प्रकाशित होने पर यहाँ दिखाई देगा।</small></div>';return;}
+   box.innerHTML=plans.map((p,index)=>{
     const duration=`${p.duration_value} ${p.duration_unit==='months'?'महीने':'दिन'}`;
     const access=p.include_all_exams?'सभी Exams':(Array.isArray(p.exam_categories)?p.exam_categories.map(c=>c.name).join(', '):'चुनी हुई Exam Categories');
-    return `<article class="price-card"><h3>${esc(p.plan_name)}</h3><div class="price">${p.is_free?'Free':'₹'+Number(p.price).toFixed(2)}</div><p><b>अवधि:</b> ${esc(duration)}</p><p><b>Exam Access:</b> ${esc(access)}</p>${p.description?`<p class="muted">${esc(p.description)}</p>`:''}<p class="tiny">यह प्लान अभी केवल प्रदर्शित किया जा रहा है। भुगतान सुविधा सक्रिय नहीं है।</p></article>`;
+    const content=[p.include_ebooks?'📚 eBooks':'',p.include_pdfs?'📄 PDFs':'',p.include_tests?'📝 Mock Tests':''].filter(Boolean).join(' • ')||'कोई Content Access नहीं';
+    const amount=p.is_free?'FREE':'₹'+Number(p.price||0).toLocaleString('en-IN');
+    return `<article class="price-card pnk-paid-plan-card ${index===0?'pnk-featured-plan':''}"><div class="pnk-plan-ribbon">${index===0?'⭐ POPULAR PLAN':'🎓 LEARNING PLAN'}</div><h3>${esc(p.plan_name)}</h3><div class="price">${amount}</div><p class="pnk-plan-duration">⏳ ${esc(duration)} Access</p><div class="pnk-plan-detail"><b>🏛️ Exam Access</b><span>${esc(access)}</span></div><div class="pnk-plan-detail"><b>🔓 Included Content</b><span>${esc(content)}</span></div>${p.description?`<p class="muted pnk-plan-description">${esc(p.description)}</p>`:''}${p.is_free?'<div class="pnk-plan-free-label">✓ Free Plan</div>':`<button type="button" class="pnk-plan-buy-btn" data-buy-membership="${esc(p.id)}" data-plan-name="${esc(p.plan_name)}">🚀 अभी प्लान लें / Subscribe Now</button>`}<small class="pnk-plan-secure">🔒 Secure payment via Razorpay • Payment verification required</small></article>`;
    }).join('');
+   box.querySelectorAll('[data-buy-membership]').forEach(button=>button.addEventListener('click',()=>buyMembership(button)));
   }catch(e){console.error(e);box.textContent='Membership Plans लोड नहीं हुए: '+(e.message||'कृपया बाद में प्रयास करें।');}
  }
+
+ async function buyMembership(button){
+  const client=window.pnkSupabase;
+  if(!client){alert('Supabase कनेक्शन उपलब्ध नहीं है।');return;}
+  const old=button.textContent;button.disabled=true;button.textContent='कृपया प्रतीक्षा करें…';
+  try{
+   const {data:{session},error:sessionError}=await client.auth.getSession();
+   if(sessionError)throw sessionError;
+   if(!session){showPage('account');throw new Error('Membership खरीदने से पहले Student Login करें।');}
+   if(!window.Razorpay){
+    await new Promise((resolve,reject)=>{
+     const existing=document.querySelector('script[data-pnk-razorpay]');
+     if(existing){if(window.Razorpay){resolve();return;}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',()=>reject(new Error('Razorpay Checkout लोड नहीं हुआ।')),{once:true});return;}
+     const script=document.createElement('script');script.src='https://checkout.razorpay.com/v1/checkout.js';script.async=true;script.dataset.pnkRazorpay='1';script.onload=resolve;script.onerror=()=>reject(new Error('Razorpay Checkout लोड नहीं हुआ।'));document.head.appendChild(script);
+    });
+   }
+   const {data:order,error:orderError}=await client.functions.invoke('create_razorpay_order',{body:{item_type:'membership',item_id:button.dataset.buyMembership}});
+   if(orderError)throw orderError;
+   if(!order?.success||!order?.order_id||!order?.key_id)throw new Error(order?.message||'Payment Order नहीं बन पाया।');
+   const checkout=new window.Razorpay({key:order.key_id,amount:order.amount,currency:order.currency||'INR',order_id:order.order_id,name:'PNK Visual Academy',description:(button.dataset.planName||'Learning Plan')+' Membership',theme:{color:'#6d4aff'},handler:async response=>{
+    button.textContent='Payment verify हो रहा है…';
+    try{
+     const {data:verified,error:verifyError}=await client.functions.invoke('verify_razorpay_payment',{body:{razorpay_order_id:response.razorpay_order_id,razorpay_payment_id:response.razorpay_payment_id,razorpay_signature:response.razorpay_signature}});
+     if(verifyError)throw verifyError;
+     if(!verified?.success)throw new Error(verified?.message||'Payment verification सफल नहीं हुआ।');
+     button.textContent='✓ Payment सफल';button.classList.add('pnk-payment-success');
+     alert('भुगतान सफल और सत्यापित है। आपका Membership Plan सक्रिय करने की प्रक्रिया पूरी हुई।');
+     await loadStudentPlans();
+    }catch(e){console.error('Membership verification:',e);button.disabled=false;button.textContent='Verification फिर करें';alert('Payment verification में समस्या: '+e.message+' दोबारा भुगतान करने से पहले Admin से संपर्क करें।');}
+   },modal:{ondismiss:()=>{button.disabled=false;button.textContent=old;}}});
+   checkout.on('payment.failed',response=>{button.disabled=false;button.textContent=old;alert('Payment पूरा नहीं हुआ: '+(response?.error?.description||'कृपया बाद में प्रयास करें।'));});
+   checkout.open();
+  }catch(e){console.error('Membership checkout:',e);button.disabled=false;button.textContent=old;alert(e.message||'Payment शुरू नहीं हो पाया।');}
+ }
+
  window.pnkLoadStudentMembershipPlans=loadStudentPlans;
  document.addEventListener('DOMContentLoaded',()=>{loadStudentPlans();document.querySelectorAll('[onclick*="showPage(\'membership\')"]').forEach(el=>el.addEventListener('click',()=>setTimeout(loadStudentPlans,100)));});
  const authObserver=new MutationObserver(()=>{if(document.body.classList.contains('pnk-authenticated'))loadStudentPlans();});
@@ -3992,4 +4030,29 @@ body.test-active .pnk-solution-single-nav{position:sticky!important;top:60px!imp
  body.test-active .pnk-demo-timer{font-size:9px!important}
  body.test-active .pnk-demo-timer b{font-size:14px!important}
 }
+</style>
+
+<style id="pnk-paid-learning-colorful-ui-v1">
+#publicLearningPlans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:stretch;margin:16px 0}
+#publicLearningPlans .pnk-paid-plan-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px 18px 18px;border:1px solid #d9d5ff;border-radius:20px;background:linear-gradient(150deg,#f4f1ff 0%,#fff 48%,#effaff 100%);box-shadow:0 12px 28px #4338ca12;transition:transform .2s,box-shadow .2s}
+#publicLearningPlans .pnk-paid-plan-card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#7048ff,#16a6d9,#21b78a)}
+#publicLearningPlans .pnk-paid-plan-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #4338ca20}
+#publicLearningPlans .pnk-paid-plan-card h3{margin:7px 0 0;color:#202c58;font-size:20px;font-weight:900}
+#publicLearningPlans .pnk-paid-plan-card .price{font-size:30px;font-weight:950;color:#5b35d5;line-height:1.2}
+#publicLearningPlans .pnk-plan-ribbon{align-self:flex-start;padding:5px 10px;border-radius:999px;background:#e8e1ff;color:#5633bd;font-size:10px;font-weight:900;letter-spacing:.5px}
+#publicLearningPlans .pnk-featured-plan{border-color:#a99aff;background:linear-gradient(145deg,#eee9ff,#fff 55%,#e8faff)}
+#publicLearningPlans .pnk-plan-duration{margin:0;padding:9px 11px;border-radius:10px;background:#e8f6ff;color:#145d8c;font-weight:800}
+#publicLearningPlans .pnk-plan-detail{display:grid;gap:3px;padding:9px 11px;border:1px solid #e6e9f5;border-radius:11px;background:#ffffffd9;font-size:12px}
+#publicLearningPlans .pnk-plan-detail b{color:#34416c}#publicLearningPlans .pnk-plan-detail span{color:#536078;line-height:1.5}
+#publicLearningPlans .pnk-plan-description{margin:0;font-size:12px;line-height:1.6}
+#publicLearningPlans .pnk-plan-buy-btn{width:100%;min-height:48px;margin-top:auto;padding:12px 14px;border:0;border-radius:13px;background:linear-gradient(100deg,#653ee8,#287be8 55%,#0b9eaa);color:#fff;font-size:14px;font-weight:900;letter-spacing:.1px;box-shadow:0 7px 16px #4d5bd344;cursor:pointer;transition:filter .15s,transform .15s}
+#publicLearningPlans .pnk-plan-buy-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}#publicLearningPlans .pnk-plan-buy-btn:active{transform:scale(.98)}#publicLearningPlans .pnk-plan-buy-btn:disabled{opacity:.65;cursor:wait}
+#publicLearningPlans .pnk-plan-secure{color:#718096;font-size:10px;text-align:center}
+#publicLearningPlans .pnk-plan-free-label{margin-top:auto;padding:11px;border-radius:12px;background:#e5f8ed;color:#137443;text-align:center;font-weight:900}
+#publicLearningPlans .pnk-payment-success{background:linear-gradient(100deg,#16834a,#20a86b)!important}
+#publicLearningPlans .pnk-paid-empty{grid-column:1/-1;display:grid;gap:8px;justify-items:center;padding:26px;border:1px dashed #b9c5dc;border-radius:16px;background:#f7faff;color:#45546c;text-align:center}
+#publicLearningPlans .pnk-paid-empty span{font-size:32px}
+#pdfPages .btn.btn-blue{min-height:48px;border-radius:13px;background:linear-gradient(100deg,#633ee8,#287be8)!important;box-shadow:0 6px 15px #315fca35;font-weight:900}
+.pnk-flow-card .btn.btn-blue{min-height:43px;border-radius:11px;background:linear-gradient(100deg,#176bd8,#0b9eaa)!important;box-shadow:0 5px 12px #176bd822;font-weight:850}
+@media(max-width:520px){#publicLearningPlans{grid-template-columns:1fr;gap:12px}#publicLearningPlans .pnk-paid-plan-card{padding:19px 16px}}
 </style>
