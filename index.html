@@ -2391,7 +2391,7 @@ function renderQuestion(){
  if(!current||submitted)return;
  ensureQuestionTimer();
  const q=current.questions[qIndex],questionText=lang==='hi'?(q.hi||q.en):(q.en||q.hi),opts=[0,1,2,3].map(i=>optionForLanguage(q,i,lang));
- runner.innerHTML=`<div class="pnk-demo-runner pnk-compact-exam"><div class="pnk-demo-top"><span class="pnk-demo-timer pnk-main-timer">⏱ Main <b id="pnkLiveTimer">${seconds>0?fmt(seconds):'—'}</b></span><div class="pnk-lang-switch" ${current.languageMode==='both'?'':'hidden'}><button id="pnkLiveEnglish" class="${lang==='en'?'active':''}">EN</button><span>/</span><button id="pnkLiveHindi" class="${lang==='hi'?'active':''}">हिंदी</button></div><button id="pnkLiveGrid" class="pnk-grid-toggle" aria-expanded="false">▦ Grid</button><button id="pnkLiveSubmit" class="pnk-submit-btn">Submit</button></div><div id="pnkLiveQuestionGrid" class="pnk-demo-grid" hidden>${current.questions.map((_,i)=>`<button data-live-q="${i}" class="${answers[i]!==null?'answered':''} ${markedQuestions[i]?'review':''} ${i===qIndex?'current':''}">${i+1}</button>`).join('')}</div><div class="pnk-demo-question"><div class="pnk-question-meta"><span>${lang==='hi'?'प्रश्न':'Question'} ${qIndex+1} ${lang==='hi'?'में से':'of'} ${current.questions.length}</span><span>${esc(current.title)}</span></div>${q.section?`<small>${esc(q.section)}</small>`:''}<h3>${esc(questionText)}</h3>${opts.map((o,i)=>`<button type="button" class="pnk-demo-option ${answers[qIndex]===i?'selected':''}" data-live-option="${i}" ${saving?'disabled':''}><b>${'ABCD'[i]}.</b><span>${esc(o)}</span></button>`).join('')}</div><div class="pnk-demo-nav pnk-four-nav pnk-three-nav"><button id="pnkLivePrev" ${qIndex===0?'disabled':''}>← Previous</button><button id="pnkLiveMark" class="${markedQuestions[qIndex]?'marked':''}">${markedQuestions[qIndex]?'★ Marked':'⚑ Mark Review'}</button><button id="pnkLiveNext" class="primary">${qIndex===current.questions.length-1?'Finish':'Next →'}</button></div><div class="pnk-question-timer-bottom">⏱ Individual Question Timer <b id="pnkQuestionTimer">${questionTargetSeconds(qIndex)>0?fmt(questionSecondsRemaining):'—'}</b><small id="pnkQuestionTimerNote" aria-live="polite">${questionTargetSeconds(qIndex)>0&&questionSecondsRemaining<=0?'इस प्रश्न का निर्धारित समय पूरा हुआ':''}</small></div><p class="tiny" id="pnkAnswerStatus" aria-live="polite"></p></div>`;
+ runner.innerHTML=`<div class="pnk-demo-runner pnk-compact-exam"><div class="pnk-demo-top"><span class="pnk-demo-timer pnk-main-timer">⏱ Main <b id="pnkLiveTimer">${seconds>0?fmt(seconds):'—'}</b></span><div class="pnk-lang-switch" ${current.languageMode==='both'?'':'hidden'}><button id="pnkLiveEnglish" class="${lang==='en'?'active':''}">EN</button><span>/</span><button id="pnkLiveHindi" class="${lang==='hi'?'active':''}">हिंदी</button></div><button id="pnkLiveGrid" class="pnk-grid-toggle" aria-expanded="false">▦ Grid</button><button id="pnkLiveSubmit" class="pnk-submit-btn">Submit</button></div><div id="pnkLiveQuestionGrid" class="pnk-demo-grid" hidden>${current.questions.map((_,i)=>`<button data-live-q="${i}" class="${answers[i]!==null?'answered':''} ${markedQuestions[i]?'review':''} ${i===qIndex?'current':''}">${i+1}</button>`).join('')}</div><div class="pnk-demo-question"><div class="pnk-question-meta"><span class="pnk-question-meta-left"><span>${lang==='hi'?'प्रश्न':'Question'} ${qIndex+1} ${lang==='hi'?'में से':'of'} ${current.questions.length}</span><span class="pnk-individual-timer" aria-label="Individual question timer">⏱ <b id="pnkQuestionTimer">${questionTargetSeconds(qIndex)>0?fmt(questionSecondsRemaining):'—'}</b><small id="pnkQuestionTimerNote" aria-live="polite">${questionTargetSeconds(qIndex)>0&&questionSecondsRemaining<=0?'समय पूरा':''}</small></span></span><span>${esc(current.title)}</span></div>${q.section?`<small>${esc(q.section)}</small>`:''}<h3>${esc(questionText)}</h3>${opts.map((o,i)=>`<button type="button" class="pnk-demo-option ${answers[qIndex]===i?'selected':''}" data-live-option="${i}" ${saving?'disabled':''}><b>${'ABCD'[i]}.</b><span>${esc(o)}</span></button>`).join('')}</div><div class="pnk-demo-nav pnk-four-nav pnk-three-nav"><button id="pnkLivePrev" ${qIndex===0?'disabled':''}>← Previous</button><button id="pnkLiveMark" class="${markedQuestions[qIndex]?'marked':''}">${markedQuestions[qIndex]?'★ Marked':'⚑ Mark Review'}</button><button id="pnkLiveNext" class="primary">${qIndex===current.questions.length-1?'Finish':'Next →'}</button></div><p class="tiny" id="pnkAnswerStatus" aria-live="polite"></p></div>`;
  $('pnkLiveEnglish')?.addEventListener('click',()=>{lang='en';renderQuestion();});$('pnkLiveHindi')?.addEventListener('click',()=>{lang='hi';renderQuestion();});
  $('pnkLivePrev').onclick=()=>{if(qIndex>0){qIndex--;renderQuestion();}};
  $('pnkLiveNext').onclick=()=>{if(qIndex<current.questions.length-1){qIndex++;renderQuestion();}else submitTest(false);};
@@ -2436,35 +2436,34 @@ function renderSolutions(rows){
   const ex=languageField(row.explanation),hi=ex.hi||q.whyHi||'',en=ex.en||q.whyEn||'';
   return {q,ci,chosen,opts,questionText,explanation:lang==='hi'?(hi||en):(en||hi)};
  };
- const card=(i,showDetails)=>{
+ const card=(i)=>{
   const d=getData(i);
   return `<article class="pnk-demo-solution" id="pnkSolutionQuestion${i}"><div class="pnk-solution-qhead"><b>Question ${i+1} of ${current.questions.length}</b><span>${d.chosen==null?'Not Attempted':'Your Answer: '+('ABCD'[d.chosen]||'—')}</span></div><b>${esc(d.questionText)}</b>
-   <div class="pnk-solution-options">${d.opts.map((o,j)=>{const correct=Number.isFinite(d.ci)&&j===d.ci,wrong=d.chosen===j&&!correct;return `<div class="pnk-solution-option ${correct?'correct':''} ${wrong?'wrong':''}"><b>${'ABCD'[j]}.</b> ${esc(o)} ${correct?'✓':''} ${wrong?'✕':''}</div>`;}).join('')}</div>
-   ${showDetails?`<p class="pnk-solution-explanation"><b>Explanation:</b> ${esc(d.explanation||'Explanation उपलब्ध नहीं है।')}</p>`:''}</article>`;
+   <div class="pnk-solution-options">${d.opts.map((o,j)=>{const correct=Number.isFinite(d.ci)&&j===d.ci,wrong=d.chosen===j&&!correct;return `<div class="pnk-solution-option ${correct?'correct':''} ${wrong?'wrong':''}"><b>${'ABCD'[j]}.</b> ${esc(o)} ${correct?'✓':''} ${wrong?'✕':''}</div>`;}).join('')}</div></article>`;
  };
+ const explanation=i=>{const d=getData(i);return `<div class="pnk-solution-explanation-block" ${fullMode?'':'id="pnkCurrentExplanation"'}><b>व्याख्या / Explanation</b><p>${esc(d.explanation||'Explanation उपलब्ध नहीं है।')}</p></div>`;};
  const backToScorecard=()=>{root.hidden=true;scorecard.hidden=false;scorecard.scrollIntoView({behavior:'auto',block:'start'});};
  const next=()=>{active=Math.min(current.questions.length-1,active+1);detailsVisible=true;paint();};
  const prev=()=>{active=Math.max(0,active-1);detailsVisible=true;paint();};
  const paint=()=>{
-  const toolbar=`<div class="pnk-solution-sticky-head">
+  const toolbar=`<div class="pnk-solution-sticky-head" role="toolbar" aria-label="Solution navigation">
    <button type="button" id="pnkSolutionBack" class="pnk-solution-mode-btn">← Back</button>
    <button type="button" id="pnkSingleMode" class="pnk-solution-mode-btn ${!fullMode?'active':''}">Single Solution</button>
    <button type="button" id="pnkFullMode" class="pnk-solution-mode-btn ${fullMode?'active':''}">Full Solution</button>
    <button type="button" id="pnkNextPreview" class="pnk-solution-mode-btn" ${active>=current.questions.length-1?'disabled':''}>Next Preview →</button>
   </div>`;
   if(fullMode){
-   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Full Solution / पूरा समाधान</div><div class="pnk-full-solution-grid">${current.questions.map((_,i)=>card(i,true)).join('')}</div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionTop">↑ Top</button></div>`;
+   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Full Solution / पूरा समाधान</div><div class="pnk-full-solution-grid">${current.questions.map((_,i)=>card(i)+explanation(i)).join('')}</div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionTop">↑ Top</button></div>`;
   }else{
-   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Single Solution / एक-एक प्रश्न</div><div class="pnk-solution-single-nav"><button type="button" id="pnkSolutionPrev" ${active===0?'disabled':''}>← Previous</button><button type="button" id="pnkSolutionHide" aria-pressed="${detailsVisible}">${detailsVisible?'Hide':'Show'} Explanation</button><button type="button" id="pnkSolutionNext" ${active===current.questions.length-1?'disabled':''}>Next →</button></div>${card(active,detailsVisible)}<div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionNextBottom" ${active===current.questions.length-1?'disabled':''}>Next Question →</button></div>`;
+   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Single Solution / एक-एक प्रश्न</div>${card(active)}<div class="pnk-solution-single-nav pnk-solution-footer-controls"><button type="button" id="pnkSolutionPrev" ${active===0?'disabled':''}>← Previous</button><button type="button" id="pnkSolutionHide" aria-pressed="${detailsVisible}">${detailsVisible?'Hide':'Show'} Explanation</button><button type="button" id="pnkSolutionNext" ${active===current.questions.length-1?'disabled':''}>Next →</button></div>${detailsVisible?explanation(active):''}<div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button></div>`;
   }
   $('pnkSolutionBack')?.addEventListener('click',backToScorecard);
   $('pnkSolutionBackBottom')?.addEventListener('click',backToScorecard);
   $('pnkSingleMode')?.addEventListener('click',()=>{fullMode=false;paint();});
   $('pnkFullMode')?.addEventListener('click',()=>{fullMode=true;paint();root.scrollTop=0;window.scrollTo({top:0,behavior:'auto'});});
-  $('pnkNextPreview')?.addEventListener('click',()=>{if(fullMode){fullMode=false;}next();});
+  $('pnkNextPreview')?.addEventListener('click',()=>{if(fullMode)fullMode=false;next();});
   $('pnkSolutionPrev')?.addEventListener('click',prev);
   $('pnkSolutionNext')?.addEventListener('click',next);
-  $('pnkSolutionNextBottom')?.addEventListener('click',next);
   $('pnkSolutionHide')?.addEventListener('click',()=>{detailsVisible=!detailsVisible;paint();});
   $('pnkSolutionTop')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
  };
@@ -4169,4 +4168,37 @@ body.test-active .pnk-demo-nav{margin:5px 0 3px!important;gap:6px!important}
 .pnk-admin-plan-detail b{color:#344a63}.pnk-admin-plan-detail span{color:#53657b}
 .pnk-admin-plan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 @media(max-width:480px){.pnk-solution-sticky-head{gap:5px;padding:7px}.pnk-solution-mode-btn{padding:8px 4px;font-size:10px}.pnk-solution-single-nav button,.pnk-solution-bottom-nav button{flex:1;padding:10px 7px;font-size:12px}}
+</style>
+
+<style id="pnk-professional-mobile-exam-polish-v2">
+/* Professional compact exam layout: remove unused vertical space. */
+body.test-active .pnk-compact-exam{min-height:100dvh!important;height:auto!important;gap:7px!important;padding:7px!important}
+body.test-active .pnk-demo-question{flex:0 0 auto!important;min-height:0!important;padding:clamp(12px,1.7vw,20px)!important;margin:0!important}
+body.test-active .pnk-question-meta{align-items:center!important;margin:0 0 8px!important;gap:8px!important;font-size:12px!important}
+body.test-active .pnk-question-meta-left{display:inline-flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+body.test-active .pnk-individual-timer{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:3px 8px!important;border:1px solid #cbdcf0!important;border-radius:999px!important;background:#edf5ff!important;color:#174f91!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
+body.test-active .pnk-individual-timer b{font-size:12px!important;font-variant-numeric:tabular-nums!important}
+body.test-active .pnk-individual-timer small{font-size:9px!important;color:#b42318!important}
+body.test-active .pnk-demo-question h3{margin:6px 0 10px!important;line-height:1.38!important}
+body.test-active .pnk-demo-option{min-height:44px!important;margin:5px 0!important;padding:9px 11px!important}
+body.test-active .pnk-demo-nav.pnk-three-nav{margin:0!important;padding:6px 0 max(7px,env(safe-area-inset-bottom))!important}
+body.test-active .pnk-result-view{min-height:100dvh!important;height:auto!important;overflow:visible!important}
+body.test-active .pnk-solution-sticky-head{position:sticky!important;top:0!important;z-index:1500!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:7px!important;background:rgba(244,247,251,.97)!important;backdrop-filter:blur(10px)!important}
+body.test-active .pnk-solution-mode-btn{min-width:0!important;min-height:40px!important;padding:6px 3px!important;font-size:clamp(10px,2.6vw,13px)!important;white-space:normal!important}
+body.test-active .pnk-solution-single-nav{position:static!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)!important;gap:6px!important;margin:10px 0 8px!important;padding:7px!important;border:1px solid #dce5ef!important;border-radius:12px!important;background:#fff!important}
+body.test-active .pnk-solution-single-nav button{min-width:0!important;min-height:42px!important;padding:7px 4px!important;font-size:clamp(10px,2.8vw,13px)!important;white-space:normal!important}
+body.test-active .pnk-solution-explanation-block{margin:8px 0 16px!important;padding:13px!important;border:1px solid #d9e5f2!important;border-radius:12px!important;background:#f7faff!important;color:#26384d!important;line-height:1.65!important}
+body.test-active .pnk-solution-explanation-block p{margin:6px 0 0!important}
+body.test-active .pnk-demo-solution{margin:8px 0!important;padding:14px!important;border:1px solid #dce5ef!important;border-radius:13px!important;background:#fff!important}
+body.test-active .pnk-full-solution-grid{gap:10px!important}
+@media(max-width:520px){
+ body.test-active .pnk-compact-exam{padding:6px!important;gap:6px!important}
+ body.test-active .pnk-demo-question{padding:11px!important}
+ body.test-active .pnk-question-meta{font-size:11px!important;margin-bottom:7px!important}
+ body.test-active .pnk-demo-question h3{font-size:clamp(17px,4.5vw,21px)!important;margin:5px 0 8px!important}
+ body.test-active .pnk-demo-option{min-height:42px!important;margin:4px 0!important;padding:8px 9px!important;font-size:14px!important}
+ body.test-active .pnk-solution-sticky-head{gap:4px!important;padding:5px!important}
+ body.test-active .pnk-solution-mode-btn{min-height:42px!important;font-size:10px!important}
+ body.test-active .pnk-solution-single-nav{gap:4px!important;padding:6px!important}
+}
 </style>
