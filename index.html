@@ -185,7 +185,7 @@ body.student-authenticated #headerProfileButton,body.admin-authenticated #header
   <h4>सेव किए गए Subscription Plans</h4>
   <div id="pnkSubPlanList">Plans लोड हो रहे हैं...</div>
 </div>
-<div class="admin-box"><h3>🖼️ Homepage Banner & Promotion Control</h3><p class="muted">Banner को ON/OFF करें, image या video URL लगाएँ, text/CTA बदलें और page चुनें। Image upload सुविधा अभी बंद है।</p><form id="bannerSettingsForm"><div class="admin-settings-grid"><label>Banner Status<select id="bannerEnabled"><option value="true">ON</option><option value="false">OFF</option></select></label><label>Show On<select id="bannerPlacement"><option value="home">Home Page</option><option value="study">Study Material</option><option value="tests">Mock Tests</option><option value="all">All Main Pages</option></select></label><label>Banner Heading<input id="bannerHeading" maxlength="90" placeholder="Special Offer / नई तैयारी शुरू करें"></label><label>Banner Text<input id="bannerText" maxlength="180" placeholder="Offer या promotion की जानकारी"></label><label>CTA Button Text<input id="bannerCtaText" maxlength="35" placeholder="View Offer"></label><label>CTA Destination URL<input id="bannerCtaUrl" type="url" placeholder="https://..."></label><label>Banner Image<input id="bannerImageFile" type="file" accept="image/jpeg,image/png,image/webp" disabled></label><label>Video URL (optional)<input id="bannerVideoUrl" type="url" placeholder="https://...mp4"></label></div><button class="btn btn-blue" type="submit">Save Banner Settings</button></form><p id="bannerSettingsMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>🧭 Home Page Sections Control</h3><p class="muted">Home Page पर Mock Test, Subject Test, Full Mock और Offers को दिखाएँ/छिपाएँ।</p><form id="homeVisibilityForm"><div class="admin-settings-grid"><label>Home Mock Test Hub<select id="homeHubVisible"><option value="true">Show</option><option value="false">Hide</option></select></label><label>Subject Mock Test<select id="homeSubjectVisible2"><option value="true">Show</option><option value="false">Hide</option></select></label><label>Full Mock Test<select id="homeFullVisible2"><option value="true">Show</option><option value="false">Hide</option></select></label><label>Offer Card<select id="homeOfferVisible"><option value="true">Show</option><option value="false">Hide</option></select></label></div><button class="btn btn-blue" type="submit">Save Home Page Layout</button></form><p id="homeVisibilityMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>📚 Study Material Structure Manager</h3><p class="muted">Exam चुनकर Subject और Chapter जोड़ें। क्रम बदलने के लिए नीचे सूची में drag-and-drop करें। बदलाव अभी ऑनलाइन सेव नहीं होंगे।</p><div class="admin-settings-grid"><label>Exam<select id="studyAdminExam"><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option><option>Other Exams</option></select></label><label>New Subject<input id="studyAdminSubject" placeholder="Subject का Full Name"></label><label>New Chapter<input id="studyAdminChapter" placeholder="Chapter का Full Name"></label></div><div class="student-tools"><button type="button" class="btn btn-soft" id="addStudySubject">+ Add Subject</button><button type="button" class="btn btn-soft" id="addStudyChapter">+ Add Chapter</button><button type="button" class="btn btn-blue" id="saveStudyStructure">Save Study Structure</button></div><div id="studyAdminStructureList" class="study-admin-list"></div><p id="studyAdminMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>📊 Exam-wise Mock Test Planning</h3><p class="muted">यहाँ Admin हर परीक्षा के लिए planned Mock Test और Subject Test की संख्या रख सकता है। वास्तविक टेस्ट सूची में वही टेस्ट दिखेंगे जिन्हें नीचे Test Manager से publish किया गया है।</p><form id="examTestPlanForm"><div class="admin-settings-grid"><label>Exam<select id="planExam"><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option><option>Other Exams</option></select></label><label>Planned Full Mock Tests<input id="planFullCount" type="number" min="0" max="500" value="0"></label><label>Planned Subject Tests<input id="planSubjectCount" type="number" min="0" max="500" value="0"></label></div><button class="btn btn-blue" type="submit">Save Exam Test Plan</button></form><p id="examTestPlanMessage" class="muted" role="status"></p></div><div class="admin-box" id="adminVideosSection"><h3>🎬 Add Free YouTube Video</h3><form id="videoForm"><input id="videoTitle" placeholder="Video Title" required><select id="videoExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>UPSC</option><option>Jharkhand Exams</option><option>JPSC</option><option>JSSC</option><option>All Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Agniveer</option><option>Other Defence Exams</option><option>Teaching</option><option>Other Exams</option></select><input id="videoChapter" placeholder="Chapter Name" required><select id="videoSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="youtubeUrl" type="url" placeholder="YouTube Video URL (उदाहरण: https://youtu.be/...)" required><textarea id="videoDescription" placeholder="Video Description"></textarea><button class="btn btn-blue" type="submit">Save YouTube Video</button></form><p class="tiny">यहाँ केवल YouTube लिंक स्वीकार होगा। वीडियो फाइल वेबसाइट पर अपलोड नहीं होगी।</p><p id="videoMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>Manage Videos</h3><div id="adminVideoList">Loading...</div></div><div class="admin-box" id="adminNotesSection"><h3>📄 Add Study Notes / PDF</h3><form id="notesForm"><input id="noteTitle" placeholder="Notes Title" required><select id="noteExam" class="admin-exam-select" required><option value="">Exam Category चुनें</option></select><input id="noteChapter" placeholder="Chapter Name" required><select id="noteSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Mathematics</option><option>Reasoning</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><label for="pdfFile" class="muted">मोबाइल से PDF फाइल चुनें (अधिकतम 20 MB)</label><input id="pdfFile" type="file" accept="application/pdf,.pdf" required disabled><textarea id="noteDescription" placeholder="Notes Description"></textarea><select id="noteType"><option value="free">Free Download</option><option value="premium">Paid / Premium Download (entitlement required)</option></select><label for="notePreviewPages">Premium PDF Preview Pages (पहले इतने पेज मुफ्त दिखेंगे)</label><select id="notePreviewPages"><option value="5" selected>5 Pages</option><option value="10">10 Pages</option><option value="15">15 Pages</option><option value="20">20 Pages</option><option value="25">25 Pages</option><option value="30">30 Pages</option><option value="custom">Custom Pages</option></select><input id="notePreviewPagesCustom" type="number" min="1" max="500" placeholder="Custom preview pages (1–500)" style="display:none"><input id="notePrice" type="number" min="0" step="0.01" placeholder="Original Price in ₹ (Premium)"><label class="tiny">PDF खरीदने के बाद एक्सेस अवधि (दिन) <input id="noteAccessDays" type="number" min="1" max="3650" value="30"></label><input id="noteOfferPrice" type="number" min="0" step="0.01" placeholder="Offer Price in ₹ (optional)"><label class="tiny">Offer Start <input id="noteOfferStart" type="datetime-local"></label><label class="tiny">Offer End <input id="noteOfferEnd" type="datetime-local"></label><button class="btn btn-blue" type="submit">Upload PDF & Save Notes</button></form><p id="notesMessage" class="muted" role="status"></p><p class="note">PDF Upload Supabase Storage से जुड़ा है। Premium PDF का Student entitlement Edge Function पर जाँचा जाएगा; बिना अनुमति के signed download URL नहीं मिलेगा।</p></div><div class="admin-box"><h3>Manage Notes</h3><div id="adminNotesList">Loading...</div></div><div class="admin-box" id="adminEbooksSection"><h3>📚 eBook Library Management</h3><p class="muted">हर eBook को किसी Exam Category और Subject से जोड़ें। Admin तय करेगा कि eBook Free होगी या Premium। Premium eBook पर उसी Exam Category के active membership plan से access मिलेगा।</p><form id="ebookForm"><label>eBook Title<input id="ebookTitle" maxlength="250" placeholder="eBook का नाम" required></label><label>Author<input id="ebookAuthor" maxlength="250" placeholder="लेखक का नाम"></label><label>Exam Category<select id="ebookExamCategory" required><option value="">Exam Category चुनें</option></select></label><label>Subject<input id="ebookSubject" maxlength="150" placeholder="जैसे History, Geography, Polity" required></label><label>Chapter / Topic<input id="ebookChapter" maxlength="250" placeholder="Chapter या Topic"></label><label>eBook PDF फाइल<input id="ebookPdfFile" type="file" accept="application/pdf,.pdf" required></label><label>Description<textarea id="ebookDescription" rows="3" placeholder="eBook की जानकारी"></textarea></label><label>Access Type<select id="ebookAccessType"><option value="free">Free eBook</option><option value="premium">Premium eBook (Membership / Individual Purchase)</option></select></label><label>Price (₹) — Premium के लिए<input id="ebookPrice" type="number" min="0" step="0.01" value="0"></label><label>Publish Status<select id="ebookPublish"><option value="true">Published</option><option value="false">Draft</option></select></label><button class="btn btn-blue" type="submit">Upload eBook & Save</button></form><p id="ebookMessage" class="muted" role="status"></p><hr><h4>Manage eBooks</h4><div id="adminEbookList">eBooks लोड हो रही हैं...</div></div><div class="admin-box" id="adminStudentsSection"><h3>👨‍🎓 Student Management</h3><p class="muted">सभी Student Profiles केवल Admin देख सकता है। यहाँ केवल Student की सामान्य प्रोफाइल जानकारी दिखाई जाएगी। अकाउंट डिलीट करने का विकल्प उपलब्ध नहीं है।</p><button type="button" class="btn btn-blue" onclick="pnkLoadAdminStudents()">Refresh Student List</button><div id="adminStudentsList" class="admin-student-list">Student list लोड करने के लिए Refresh दबाएँ।</div></div><div class="admin-box" id="adminTestsSection"><h3>📝 Add / Manage Online Tests</h3><p class="muted">यहाँ प्रश्न Manual तरीके से बनाएँ। Auto Detect डिफॉल्ट है; Question, Options और Explanation की भाषा अलग-अलग पहचानी जाती है। Admin जरूरत पड़ने पर हर हिस्से की भाषा खुद चुन सकता है। सभी प्रश्न Supabase Database में सेव होंगे।</p><div class="admin-box" id="adminExamCategories"><h3>📚 Exam Category Manager</h3><p class="muted">नया Exam जोड़ें या custom Exam हटाएँ। Built-in Exam categories सुरक्षित रहेंगी।</p><form id="examCategoryForm"><input id="newExamCategoryName" placeholder="New Exam Name (जैसे: Banking Exams)" required><button class="btn btn-soft" type="submit">+ Add Exam Category</button></form><div id="adminExamCategoryList" class="admin-item-list">Exam Categories लोड हो रही हैं...</div></div><form id="testForm"><input id="testTitle" placeholder="Test Title" required><select id="testExam" class="admin-exam-select" required><option value="">Select Exam Category (required)</option></select><input id="testSubject" placeholder="Subject (optional)"><label>Test Language Policy<select id="testLanguagePolicy"><option value="auto" selected>Auto (Subject के अनुसार)</option><option value="en">English Only</option><option value="hi">Hindi Only</option><option value="both">Bilingual (Hindi / English Toggle — कोई भी एक भाषा या दोनों)</option><option value="mixed">Subject Language + Mixed Explanation</option></select></label><p class="tiny">Auto में English Subject = English Only, Hindi Subject = Hindi Only और बाकी Subjects = Bilingual। Bilingual में Question, प्रत्येक Option और Explanation हिंदी, English या दोनों में हो सकते हैं। दोनों भाषाएँ भरने पर Student Toggle से भाषा बदल सकेगा। Mixed Explanation में प्रश्न/Options Subject की भाषा में रहेंगे।</p><input id="testChapter" placeholder="Chapter (optional)"><select id="testKind"><option value="subject">Subject-wise Test</option><option value="mock">Mock Test</option><option value="full">All Subjects Full Test</option></select><label>Test में Subject / Section दिखाएँ?<select id="testShowSubjectLabel"><option value="false">नहीं दिखाएँ</option><option value="true">दिखाएँ</option></select></label><label>Test Status<select id="testPublishStatus"><option value="true">Published / Live</option><option value="false">Draft / Unpublished</option></select></label><select id="testAccess"><option value="free">Free</option><option value="login">Login Required</option><option value="premium">Paid (Individual Price / Learning Plan)</option></select><label>Paid Test Price (₹)<input id="testPrice" type="number" min="0" step="0.01" value="0"></label><label>Test खरीदने के बाद एक्सेस अवधि (दिन)<input id="testAccessDays" type="number" min="1" max="3650" value="30"></label><label>Offer Price (₹)<input id="testOfferPrice" type="number" min="0" step="0.01" placeholder="Optional"></label><label>Offer Start<input id="testOfferStart" type="datetime-local"></label><label>Offer End<input id="testOfferEnd" type="datetime-local"></label><label for="testDurationMinutes">पूरे टेस्ट का समय (मिनट)</label><input id="testDurationMinutes" type="number" min="0" max="600" value="30" placeholder="मिनट (0 = बिना टाइमर)"><div class="test-admin-settings"><label>सही उत्तर के अंक (+)<input id="testPositiveMarks" type="number" min="0" step="0.01" value="1"></label><label>गलत उत्तर पर कटौती<input id="testNegativeMarks" type="number" min="0" step="0.01" value="0.25"></label><label>Negative Marking<select id="testNegativeEnabled"><option value="false">बंद</option><option value="true">चालू</option></select></label><label>बिना उत्तर पर कटौती<input id="testUnansweredPenalty" type="number" min="0" step="0.01" value="0"></label></div><p class="tiny">पूरे टेस्ट का समय वैकल्पिक है। Individual Question Timer केवल समय गिनेगा; इसकी कोई समय-सीमा नहीं होगी।</p>
+<div class="admin-box"><h3>🖼️ Homepage Banner & Promotion Control</h3><p class="muted">Banner को ON/OFF करें, image या video URL लगाएँ, text/CTA बदलें और page चुनें। Image upload सुविधा अभी बंद है।</p><form id="bannerSettingsForm"><div class="admin-settings-grid"><label>Banner Status<select id="bannerEnabled"><option value="true">ON</option><option value="false">OFF</option></select></label><label>Show On<select id="bannerPlacement"><option value="home">Home Page</option><option value="study">Study Material</option><option value="tests">Mock Tests</option><option value="all">All Main Pages</option></select></label><label>Banner Heading<input id="bannerHeading" maxlength="90" placeholder="Special Offer / नई तैयारी शुरू करें"></label><label>Banner Text<input id="bannerText" maxlength="180" placeholder="Offer या promotion की जानकारी"></label><label>CTA Button Text<input id="bannerCtaText" maxlength="35" placeholder="View Offer"></label><label>CTA Destination URL<input id="bannerCtaUrl" type="url" placeholder="https://..."></label><label>Banner Image<input id="bannerImageFile" type="file" accept="image/jpeg,image/png,image/webp" disabled></label><label>Video URL (optional)<input id="bannerVideoUrl" type="url" placeholder="https://...mp4"></label></div><button class="btn btn-blue" type="submit">Save Banner Settings</button></form><p id="bannerSettingsMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>🧭 Home Page Sections Control</h3><p class="muted">Home Page पर Mock Test, Subject Test, Full Mock और Offers को दिखाएँ/छिपाएँ।</p><form id="homeVisibilityForm"><div class="admin-settings-grid"><label>Home Mock Test Hub<select id="homeHubVisible"><option value="true">Show</option><option value="false">Hide</option></select></label><label>Subject Mock Test<select id="homeSubjectVisible2"><option value="true">Show</option><option value="false">Hide</option></select></label><label>Full Mock Test<select id="homeFullVisible2"><option value="true">Show</option><option value="false">Hide</option></select></label><label>Offer Card<select id="homeOfferVisible"><option value="true">Show</option><option value="false">Hide</option></select></label></div><button class="btn btn-blue" type="submit">Save Home Page Layout</button></form><p id="homeVisibilityMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>📚 Study Material Structure Manager</h3><p class="muted">Exam चुनकर Subject और Chapter जोड़ें। क्रम बदलने के लिए नीचे सूची में drag-and-drop करें। बदलाव अभी ऑनलाइन सेव नहीं होंगे।</p><div class="admin-settings-grid"><label>Exam<select id="studyAdminExam"><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option><option>Other Exams</option></select></label><label>New Subject<input id="studyAdminSubject" placeholder="Subject का Full Name"></label><label>New Chapter<input id="studyAdminChapter" placeholder="Chapter का Full Name"></label></div><div class="student-tools"><button type="button" class="btn btn-soft" id="addStudySubject">+ Add Subject</button><button type="button" class="btn btn-soft" id="addStudyChapter">+ Add Chapter</button><button type="button" class="btn btn-blue" id="saveStudyStructure">Save Study Structure</button></div><div id="studyAdminStructureList" class="study-admin-list"></div><p id="studyAdminMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>📊 Exam-wise Mock Test Planning</h3><p class="muted">यहाँ Admin हर परीक्षा के लिए planned Mock Test और Subject Test की संख्या रख सकता है। वास्तविक टेस्ट सूची में वही टेस्ट दिखेंगे जिन्हें नीचे Test Manager से publish किया गया है।</p><form id="examTestPlanForm"><div class="admin-settings-grid"><label>Exam<select id="planExam"><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option><option>Other Exams</option></select></label><label>Planned Full Mock Tests<input id="planFullCount" type="number" min="0" max="500" value="0"></label><label>Planned Subject Tests<input id="planSubjectCount" type="number" min="0" max="500" value="0"></label></div><button class="btn btn-blue" type="submit">Save Exam Test Plan</button></form><p id="examTestPlanMessage" class="muted" role="status"></p></div><div class="admin-box" id="adminVideosSection"><h3>🎬 Add Free YouTube Video</h3><form id="videoForm"><input id="videoTitle" placeholder="Video Title" required><select id="videoExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>UPSC</option><option>Jharkhand Exams</option><option>JPSC</option><option>JSSC</option><option>All Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Agniveer</option><option>Other Defence Exams</option><option>Teaching</option><option>Other Exams</option></select><input id="videoChapter" placeholder="Chapter Name" required><select id="videoSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="youtubeUrl" type="url" placeholder="YouTube Video URL (उदाहरण: https://youtu.be/...)" required><textarea id="videoDescription" placeholder="Video Description"></textarea><button class="btn btn-blue" type="submit">Save YouTube Video</button></form><p class="tiny">यहाँ केवल YouTube लिंक स्वीकार होगा। वीडियो फाइल वेबसाइट पर अपलोड नहीं होगी।</p><p id="videoMessage" class="muted" role="status"></p></div><div class="admin-box"><h3>Manage Videos</h3><div id="adminVideoList">Loading...</div></div><div class="admin-box" id="adminNotesSection"><h3>📄 Add Study Notes / PDF</h3><form id="notesForm"><input id="noteTitle" placeholder="Notes Title" required><select id="noteExam" class="admin-exam-select" required><option value="">Exam Category चुनें</option></select><input id="noteChapter" placeholder="Chapter Name" required><select id="noteSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Mathematics</option><option>Reasoning</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><label for="pdfFile" class="muted">मोबाइल से PDF फाइल चुनें (अधिकतम 20 MB)</label><input id="pdfFile" type="file" accept="application/pdf,.pdf" required disabled><textarea id="noteDescription" placeholder="Notes Description"></textarea><select id="noteType"><option value="free">Free Download</option><option value="premium">Paid / Premium Download (entitlement required)</option></select><label for="notePreviewPages">Premium PDF Preview Pages (पहले इतने पेज मुफ्त दिखेंगे)</label><select id="notePreviewPages"><option value="5" selected>5 Pages</option><option value="10">10 Pages</option><option value="15">15 Pages</option><option value="20">20 Pages</option><option value="25">25 Pages</option><option value="30">30 Pages</option><option value="custom">Custom Pages</option></select><input id="notePreviewPagesCustom" type="number" min="1" max="500" placeholder="Custom preview pages (1–500)" style="display:none"><input id="notePrice" type="number" min="0" step="0.01" placeholder="Original Price in ₹ (Premium)"><label class="tiny">PDF खरीदने के बाद एक्सेस अवधि (दिन) <input id="noteAccessDays" type="number" min="1" max="3650" value="30"></label><input id="noteOfferPrice" type="number" min="0" step="0.01" placeholder="Offer Price in ₹ (optional)"><label class="tiny">Offer Start <input id="noteOfferStart" type="datetime-local"></label><label class="tiny">Offer End <input id="noteOfferEnd" type="datetime-local"></label><button class="btn btn-blue" type="submit">Upload PDF & Save Notes</button></form><p id="notesMessage" class="muted" role="status"></p><p class="note">PDF Upload Supabase Storage से जुड़ा है। Premium PDF का Student entitlement Edge Function पर जाँचा जाएगा; बिना अनुमति के signed download URL नहीं मिलेगा।</p></div><div class="admin-box"><h3>Manage Notes</h3><div id="adminNotesList">Loading...</div></div><div class="admin-box" id="adminEbooksSection"><h3>📚 eBook Library Management</h3><p class="muted">हर eBook को किसी Exam Category और Subject से जोड़ें। Admin तय करेगा कि eBook Free होगी या Premium। Premium eBook पर उसी Exam Category के active membership plan से access मिलेगा।</p><form id="ebookForm"><label>eBook Title<input id="ebookTitle" maxlength="250" placeholder="eBook का नाम" required></label><label>Author<input id="ebookAuthor" maxlength="250" placeholder="लेखक का नाम"></label><label>Exam Category<select id="ebookExamCategory" required><option value="">Exam Category चुनें</option></select></label><label>Subject<input id="ebookSubject" maxlength="150" placeholder="जैसे History, Geography, Polity" required></label><label>Chapter / Topic<input id="ebookChapter" maxlength="250" placeholder="Chapter या Topic"></label><label>eBook PDF फाइल<input id="ebookPdfFile" type="file" accept="application/pdf,.pdf" required></label><label>Description<textarea id="ebookDescription" rows="3" placeholder="eBook की जानकारी"></textarea></label><label>Access Type<select id="ebookAccessType"><option value="free">Free eBook</option><option value="premium">Premium eBook (Membership / Individual Purchase)</option></select></label><label>Price (₹) — Premium के लिए<input id="ebookPrice" type="number" min="0" step="0.01" value="0"></label><label>Publish Status<select id="ebookPublish"><option value="true">Published</option><option value="false">Draft</option></select></label><button class="btn btn-blue" type="submit">Upload eBook & Save</button></form><p id="ebookMessage" class="muted" role="status"></p><hr><h4>Manage eBooks</h4><div id="adminEbookList">eBooks लोड हो रही हैं...</div></div><div class="admin-box" id="adminStudentsSection"><h3>👨‍🎓 Student Management</h3><p class="muted">सभी Student Profiles केवल Admin देख सकता है। यहाँ केवल Student की सामान्य प्रोफाइल जानकारी दिखाई जाएगी। अकाउंट डिलीट करने का विकल्प उपलब्ध नहीं है।</p><button type="button" class="btn btn-blue" onclick="pnkLoadAdminStudents()">Refresh Student List</button><div id="adminStudentsList" class="admin-student-list">Student list लोड करने के लिए Refresh दबाएँ।</div></div><div class="admin-box" id="adminTestsSection"><h3>📝 Add / Manage Online Tests</h3><p class="muted">यहाँ प्रश्न Manual तरीके से बनाएँ। Auto Detect डिफॉल्ट है; Question, Options और Explanation की भाषा अलग-अलग पहचानी जाती है। Admin जरूरत पड़ने पर हर हिस्से की भाषा खुद चुन सकता है। सभी प्रश्न Supabase Database में सेव होंगे।</p><div class="admin-box" id="adminExamCategories"><h3>📚 Exam Category Manager</h3><p class="muted">नया Exam जोड़ें या custom Exam हटाएँ। Built-in Exam categories सुरक्षित रहेंगी।</p><form id="examCategoryForm"><input id="newExamCategoryName" placeholder="New Exam Name (जैसे: Banking Exams)" required><button class="btn btn-soft" type="submit">+ Add Exam Category</button></form><div id="adminExamCategoryList" class="admin-item-list">Exam Categories लोड हो रही हैं...</div></div><form id="testForm"><input id="testTitle" placeholder="Test Title" required><select id="testExam" class="admin-exam-select" required><option value="">Select Exam Category (required)</option></select><input id="testSubject" placeholder="Subject (optional)"><label>Test Language Policy<select id="testLanguagePolicy"><option value="auto" selected>Auto (Subject के अनुसार)</option><option value="en">English Only</option><option value="hi">Hindi Only</option><option value="both">Bilingual (Hindi / English Toggle — कोई भी एक भाषा या दोनों)</option><option value="mixed">Subject Language + Mixed Explanation</option></select></label><p class="tiny">Auto में English Subject = English Only, Hindi Subject = Hindi Only और बाकी Subjects = Bilingual। Bilingual में Question, प्रत्येक Option और Explanation हिंदी, English या दोनों में हो सकते हैं। दोनों भाषाएँ भरने पर Student Toggle से भाषा बदल सकेगा। Mixed Explanation में प्रश्न/Options Subject की भाषा में रहेंगे।</p><input id="testChapter" placeholder="Chapter (optional)"><select id="testKind"><option value="subject">Subject-wise Test</option><option value="mock">Mock Test</option><option value="full">All Subjects Full Test</option></select><label>Test में Subject / Section दिखाएँ?<select id="testShowSubjectLabel"><option value="false">नहीं दिखाएँ</option><option value="true">दिखाएँ</option></select></label><label>Test Status<select id="testPublishStatus"><option value="true">Published / Live</option><option value="false">Draft / Unpublished</option></select></label><select id="testAccess"><option value="free">Free</option><option value="login">Login Required</option><option value="premium">Paid (Individual Price / Learning Plan)</option></select><label>Paid Test Price (₹)<input id="testPrice" type="number" min="0" step="0.01" value="0"></label><label>Test खरीदने के बाद एक्सेस अवधि (दिन)<input id="testAccessDays" type="number" min="1" max="3650" value="30"></label><label>Offer Price (₹)<input id="testOfferPrice" type="number" min="0" step="0.01" placeholder="Optional"></label><label>Offer Start<input id="testOfferStart" type="datetime-local"></label><label>Offer End<input id="testOfferEnd" type="datetime-local"></label><label for="testDurationMinutes">पूरे टेस्ट का समय (मिनट)</label><input id="testDurationMinutes" type="number" min="0" max="600" value="30" placeholder="मिनट (0 = बिना टाइमर)"><div class="test-admin-settings"><label>सही उत्तर के अंक (+)<input id="testPositiveMarks" type="number" min="0" step="0.01" value="1"></label><label>गलत उत्तर पर कटौती<input id="testNegativeMarks" type="number" min="0" step="0.01" value="0.25"></label><label>Negative Marking<select id="testNegativeEnabled"><option value="false">बंद</option><option value="true">चालू</option></select></label><label>बिना उत्तर पर कटौती<input id="testUnansweredPenalty" type="number" min="0" step="0.01" value="0"></label><label>प्रति प्रश्न लक्ष्य समय (सेकंड)<input id="testQuestionTargetSeconds" type="number" min="0" max="3600" value="60"></label></div><p class="tiny">हर टेस्ट का समय और मार्किंग अलग सेट करें। प्रत्येक प्रश्न के लिए Section वैकल्पिक है। 0 = कोई लक्ष्य समय नहीं।</p>
 <div class="manual-question-builder" id="manualQuestionBuilder">
   <div class="manual-question-heading"><b>✍️ Manual Question Creator</b><span id="manualQuestionCount">0 Questions Added</span></div>
   <label>Admin Question Limit (खाली छोड़ें = कोई तय सीमा नहीं)<input id="manualQuestionLimit" type="number" min="1" step="1" placeholder="जैसे 25, 100, 200 या अपनी संख्या"></label>
@@ -201,7 +201,7 @@ Explanation: Abundant means प्रचुर मात्रा में।">
   <label>Question Language<select id="manualLangQuestion"><option value="auto" selected>Auto Detect</option><option value="hi">Hindi</option><option value="en">English</option><option value="both">Both</option></select></label>
   <div data-language-group="question" data-language-field="hi"><label>Question (Hindi)<textarea id="manualQuestionTextHi" rows="2" placeholder="प्रश्न हिंदी में लिखें" maxlength="3000"></textarea></label>
   </div><div data-language-group="question" data-language-field="en"><label>Question (English)<textarea id="manualQuestionTextEn" rows="2" placeholder="Type the question in English" maxlength="3000"></textarea></label>
-  </div><label>Section / Subject (optional)<input id="manualQuestionSection" type="text" maxlength="100" placeholder="e.g. General Knowledge"></label>
+  </div><p class="tiny">Individual Question Timer: 00:00 से शुरू होकर लगातार आगे बढ़ेगा। कोई समय-सीमा नहीं है।</p><label>Section / Subject (optional)<input id="manualQuestionSection" type="text" maxlength="100" placeholder="e.g. General Knowledge"></label>
   <label>Options Language<select id="manualLangOptions"><option value="auto" selected>Auto Detect</option><option value="hi">Hindi</option><option value="en">English</option><option value="both">Both</option></select></label>
   <div class="manual-options-grid">
     <label data-language-group="options" data-language-field="hi">Option A (Hindi)<input id="manualOptionAHi" type="text" maxlength="1000" placeholder="विकल्प A हिंदी"></label><label data-language-group="options" data-language-field="en">Option A (English)<input id="manualOptionAEn" type="text" maxlength="1000" placeholder="Option A English"></label>
@@ -459,7 +459,7 @@ document.addEventListener('DOMContentLoaded',()=>{const id=location.hash.slice(1
   "चालू":"On",
   "बिना उत्तर पर कटौती":"Penalty for an Unanswered Question",
   "प्रति प्रश्न लक्ष्य समय (सेकंड)":"Target Time per Question (Seconds)",
-  "हर टेस्ट का समय और मार्किंग अलग सेट करें। Individual Question Timer बिना किसी समय-सीमा के आगे गिनेगा।":"Set the duration and marking separately for each test. The individual question timer counts up without a time limit.",
+  "हर टेस्ट का समय और मार्किंग अलग सेट करें। प्रश्न का subject/section JSON में दें; प्रति प्रश्न targetSeconds देकर अलग लक्ष्य समय भी तय कर सकते हैं। 0 = कोई लक्ष्य समय नहीं।":"Set the duration and marking separately for each test. Include the subject/section in the question JSON. You can also set a target time per question using targetSeconds. 0 = no target time.",
   "अभी कोई टेस्ट नहीं दिया गया है।":"No tests have been taken yet.",
   "ईमेल और पासवर्ड भरें।":"Enter your email address and password.",
   "पासवर्ड कम से कम 6 अक्षर का होना चाहिए।":"Password must be at least 6 characters long.",
@@ -2326,7 +2326,7 @@ const exams={
  'Other Exams':['General Knowledge','Reasoning','Mathematics','English','Current Affairs'],
  'Daily Current Affairs':['National Affairs','International Affairs','Economy & Banking','Science & Technology','Sports','Awards & Appointments']
 };
-let selectedExam='',mode='full',selectedSubject='',tests=[],current=null,attemptId='',guestMode=false,answers=[],markedQuestions=[],qIndex=0,seconds=0,timer=null,questionTimer=null,questionTimerIndex=-1,questionSecondsElapsed=0,answerSaveQueue=Promise.resolve(),lang='hi',saving=false,submitted=false;
+let selectedExam='',mode='full',selectedSubject='',tests=[],current=null,attemptId='',guestMode=false,answers=[],markedQuestions=[],qIndex=0,seconds=0,timer=null,questionTimer=null,questionTimerIndex=-1,questionSecondsRemaining=0,questionTimesRemaining=[],answerSaveQueue=Promise.resolve(),lang='hi',saving=false,submitted=false;
 const category=$('testCategoryGrid'),modes=$('mockModeGrid'),header=$('pnkExamHeader'),runner=$('testRunner');
 function top(){window.scrollTo({top:0,behavior:'instant'});}
 async function request(payload){
@@ -2375,21 +2375,23 @@ function normalizeQuestion(q){const text=languageField(q.question_text),ex=langu
 function optionForLanguage(q,index,preferred){const primary=preferred==='hi'?q.oHi:q.oEn,secondary=preferred==='hi'?q.oEn:q.oHi;return(primary?.[index]||secondary?.[index]||'');}
 function getTestLanguageMode(questions){if(!questions.length)return'invalid';const valid=questions.every(q=>(q.hi||q.en)&&[0,1,2,3].every(i=>q.oHi[i]||q.oEn[i]));if(!valid)return'invalid';const hasHi=questions.some(q=>q.hi||q.oHi.some(Boolean)),hasEn=questions.some(q=>q.en||q.oEn.some(Boolean));return hasHi&&hasEn?'both':hasHi?'hi':'en';}
 function savedTestLanguagePolicy(test){const match=String(test?.description||'').match(/(?:^|\n)PNK_LANGUAGE_MODE=(auto|en|hi|both|mixed)(?:\n|$)/);if(match)return match[1];const subject=String(test?.subject||'').toLowerCase();if(/(^|[^a-z])english([^a-z]|$)|अंग्रेजी|अंग्रेज़ी/.test(subject))return'en';if(/(^|[^a-z])hindi([^a-z]|$)|हिंदी|हिन्दी/.test(subject))return'hi';return getTestLanguageMode(current.questions);}
-async function startTest(id,quiet=false){try{clearInterval(timer);clearInterval(questionTimer);questionTimer=null;questionTimerIndex=-1;questionSecondsElapsed=0;answerSaveQueue=Promise.resolve();guestMode=false;const data=await request({action:'student_start_test',test_id:id});guestMode=data.guest_mode===true;current={...data.test,questions:(data.questions||[]).map(normalizeQuestion)};if(!current.questions.length)throw new Error('इस टेस्ट में प्रश्न उपलब्ध नहीं हैं।');const detected=getTestLanguageMode(current.questions);if(detected==='invalid')throw new Error('इस टेस्ट के किसी प्रश्न या चार विकल्प का डेटा अधूरा है। हर प्रश्न और चारों विकल्पों का डेटा जरूरी है।');current.languagePolicy=savedTestLanguagePolicy(current);current.languageMode=current.languagePolicy==='both'?'both':current.languagePolicy==='mixed'?(current.questions[0].hi?'hi':'en'):current.languagePolicy;attemptId=data.attempt?.id||'';if(!guestMode&&!attemptId)throw new Error('Test Attempt ID नहीं मिला।');answers=Array(current.questions.length).fill(null);markedQuestions=Array(current.questions.length).fill(false);questionSecondsElapsed=0;qIndex=0;submitted=false;saving=false;seconds=Math.max(0,Number(current.duration_minutes)||0)*60;lang=current.languageMode==='hi'?'hi':'en';header.classList.add('hidden');category.classList.add('hidden');modes.classList.add('hidden');runner.style.display='block';document.body.classList.add('test-active');renderQuestion();if(seconds>0)timer=setInterval(()=>{seconds--;updateTimer();if(seconds<=0)submitTest(true);},1000);top();return true;}catch(e){if(!quiet)alert(e.message);return false;}}
+async function startTest(id,quiet=false){try{clearInterval(timer);clearInterval(questionTimer);questionTimer=null;questionTimerIndex=-1;answerSaveQueue=Promise.resolve();guestMode=false;const data=await request({action:'student_start_test',test_id:id});guestMode=data.guest_mode===true;current={...data.test,questions:(data.questions||[]).map(normalizeQuestion)};if(!current.questions.length)throw new Error('इस टेस्ट में प्रश्न उपलब्ध नहीं हैं।');const detected=getTestLanguageMode(current.questions);if(detected==='invalid')throw new Error('इस टेस्ट के किसी प्रश्न या चार विकल्प का डेटा अधूरा है। हर प्रश्न और चारों विकल्पों का डेटा जरूरी है।');current.languagePolicy=savedTestLanguagePolicy(current);current.languageMode=current.languagePolicy==='both'?'both':current.languagePolicy==='mixed'?(current.questions[0].hi?'hi':'en'):current.languagePolicy;attemptId=data.attempt?.id||'';if(!guestMode&&!attemptId)throw new Error('Test Attempt ID नहीं मिला।');answers=Array(current.questions.length).fill(null);markedQuestions=Array(current.questions.length).fill(false);questionTimesRemaining=current.questions.map(()=>0);qIndex=0;submitted=false;saving=false;seconds=Math.max(0,Number(current.duration_minutes)||0)*60;lang=current.languageMode==='hi'?'hi':'en';header.classList.add('hidden');category.classList.add('hidden');modes.classList.add('hidden');runner.style.display='block';document.body.classList.add('test-active');renderQuestion();if(seconds>0)timer=setInterval(()=>{seconds--;updateTimer();if(seconds<=0)submitTest(true);},1000);top();return true;}catch(e){if(!quiet)alert(e.message);return false;}}
 function fmt(v){v=Math.max(0,Math.floor(v));return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');}
 function updateTimer(){const e=$('pnkLiveTimer');if(e)e.textContent=fmt(seconds);}
+function questionTargetSeconds(index){return 0;}
 function ensureQuestionTimer(){
  if(questionTimerIndex===qIndex)return;
- clearInterval(questionTimer);questionTimer=null;questionTimerIndex=qIndex;questionSecondsElapsed=0;
- const paint=()=>{const el=$('pnkQuestionTimer');if(el)el.textContent=fmt(questionSecondsElapsed);};
+ clearInterval(questionTimer);questionTimer=null;questionTimerIndex=qIndex;
+ questionSecondsRemaining=questionTimesRemaining[qIndex]??0;
+ const paint=()=>{const el=$('pnkQuestionTimer');if(el){el.textContent=fmt(questionSecondsRemaining);el.classList.remove('expired');}};
  paint();
- questionTimer=setInterval(()=>{questionSecondsElapsed++;paint();},1000);
+ questionTimer=setInterval(()=>{questionSecondsRemaining++;questionTimesRemaining[qIndex]=questionSecondsRemaining;paint();},1000);
 }
 function renderQuestion(){
  if(!current||submitted)return;
  ensureQuestionTimer();
  const q=current.questions[qIndex],questionText=lang==='hi'?(q.hi||q.en):(q.en||q.hi),opts=[0,1,2,3].map(i=>optionForLanguage(q,i,lang));
- runner.innerHTML=`<div class="pnk-demo-runner pnk-compact-exam"><div class="pnk-demo-top"><span class="pnk-demo-timer pnk-main-timer">⏱ Main <b id="pnkLiveTimer">${seconds>0?fmt(seconds):'—'}</b></span><div class="pnk-lang-switch" ${current.languageMode==='both'?'':'hidden'}><button id="pnkLiveEnglish" class="${lang==='en'?'active':''}">EN</button><span>/</span><button id="pnkLiveHindi" class="${lang==='hi'?'active':''}">हिंदी</button></div><button id="pnkLiveGrid" class="pnk-grid-toggle" aria-expanded="false">▦ Grid</button><button id="pnkLiveSubmit" class="pnk-submit-btn">Submit</button></div><div id="pnkLiveQuestionGrid" class="pnk-demo-grid" hidden>${current.questions.map((_,i)=>`<button data-live-q="${i}" class="${answers[i]!==null?'answered':''} ${markedQuestions[i]?'review':''} ${i===qIndex?'current':''}">${i+1}</button>`).join('')}</div><div class="pnk-demo-question"><div class="pnk-question-meta"><span class="pnk-question-meta-left"><span>${lang==='hi'?'प्रश्न':'Question'} ${qIndex+1} ${lang==='hi'?'में से':'of'} ${current.questions.length}</span><span class="pnk-individual-timer" aria-label="Individual question timer">⏱ <b id="pnkQuestionTimer">${fmt(questionSecondsElapsed)}</b></span></span><span>${esc(current.title)}</span></div>${q.section?`<small>${esc(q.section)}</small>`:''}<h3>${esc(questionText)}</h3>${opts.map((o,i)=>`<button type="button" class="pnk-demo-option ${answers[qIndex]===i?'selected':''}" data-live-option="${i}" ${saving?'disabled':''}><b>${'ABCD'[i]}.</b><span>${esc(o)}</span></button>`).join('')}</div><div class="pnk-demo-nav pnk-four-nav pnk-three-nav"><button id="pnkLivePrev" ${qIndex===0?'disabled':''}>← Previous</button><button id="pnkLiveMark" class="${markedQuestions[qIndex]?'marked':''}">${markedQuestions[qIndex]?'★ Marked':'⚑ Mark Review'}</button><button id="pnkLiveNext" class="primary">${qIndex===current.questions.length-1?'Finish':'Next →'}</button></div><p class="tiny" id="pnkAnswerStatus" aria-live="polite"></p></div>`;
+ runner.innerHTML=`<div class="pnk-demo-runner pnk-compact-exam"><div class="pnk-demo-top"><span class="pnk-demo-timer pnk-main-timer">⏱ Main <b id="pnkLiveTimer">${seconds>0?fmt(seconds):'—'}</b></span><div class="pnk-lang-switch" ${current.languageMode==='both'?'':'hidden'}><button id="pnkLiveEnglish" class="${lang==='en'?'active':''}">EN</button><span>/</span><button id="pnkLiveHindi" class="${lang==='hi'?'active':''}">हिंदी</button></div><button id="pnkLiveGrid" class="pnk-grid-toggle" aria-expanded="false">▦ Grid</button><button id="pnkLiveSubmit" class="pnk-submit-btn">Submit</button></div><div id="pnkLiveQuestionGrid" class="pnk-demo-grid" hidden>${current.questions.map((_,i)=>`<button data-live-q="${i}" class="${answers[i]!==null?'answered':''} ${markedQuestions[i]?'review':''} ${i===qIndex?'current':''}">${i+1}</button>`).join('')}</div><div class="pnk-demo-question"><div class="pnk-question-meta"><span class="pnk-question-meta-left"><span>${lang==='hi'?'प्रश्न':'Question'} ${qIndex+1} ${lang==='hi'?'में से':'of'} ${current.questions.length}</span><span class="pnk-individual-timer" aria-label="Individual question stopwatch">⏱ <b id="pnkQuestionTimer">${fmt(questionSecondsRemaining)}</b></span></span><span>${esc(current.title)}</span></div>${q.section?`<small>${esc(q.section)}</small>`:''}<h3>${esc(questionText)}</h3>${opts.map((o,i)=>`<button type="button" class="pnk-demo-option ${answers[qIndex]===i?'selected':''}" data-live-option="${i}" ${saving?'disabled':''}><b>${'ABCD'[i]}.</b><span>${esc(o)}</span></button>`).join('')}</div><div class="pnk-demo-nav pnk-four-nav pnk-three-nav"><button id="pnkLivePrev" ${qIndex===0?'disabled':''}>← Previous</button><button id="pnkLiveMark" class="${markedQuestions[qIndex]?'marked':''}">${markedQuestions[qIndex]?'★ Marked':'⚑ Mark Review'}</button><button id="pnkLiveNext" class="primary">${qIndex===current.questions.length-1?'Finish':'Next →'}</button></div><p class="tiny" id="pnkAnswerStatus" aria-live="polite"></p></div>`;
  $('pnkLiveEnglish')?.addEventListener('click',()=>{lang='en';renderQuestion();});$('pnkLiveHindi')?.addEventListener('click',()=>{lang='hi';renderQuestion();});
  $('pnkLivePrev').onclick=()=>{if(qIndex>0){qIndex--;renderQuestion();}};
  $('pnkLiveNext').onclick=()=>{if(qIndex<current.questions.length-1){qIndex++;renderQuestion();}else submitTest(false);};
@@ -2425,7 +2427,7 @@ function renderSolutions(rows){
  if(!root||!scorecard)return;
  root.hidden=false;scorecard.hidden=true;
  const byId=new Map((rows||[]).map(x=>[x.question_id||x.id,x]));
- let active=0,detailsVisible=true,fullMode=false;
+ let active=0,answersVisible=true,fullMode=false;
  const getData=i=>{
   const q=current.questions[i],row=byId.get(q.id)||rows?.[i]||{};
   const cv=row.correct_answer??row.answer??row.correct_index,ci=Number.isInteger(cv)?cv:Number(cv);
@@ -2436,9 +2438,8 @@ function renderSolutions(rows){
  };
  const card=(i)=>{
   const d=getData(i);
-  const showAnswerState=fullMode||detailsVisible;
   return `<article class="pnk-demo-solution" id="pnkSolutionQuestion${i}"><div class="pnk-solution-qhead"><b>Question ${i+1} of ${current.questions.length}</b><span>${d.chosen==null?'Not Attempted':'Your Answer: '+('ABCD'[d.chosen]||'—')}</span></div><b>${esc(d.questionText)}</b>
-   <div class="pnk-solution-options">${d.opts.map((o,j)=>{const correct=showAnswerState&&Number.isFinite(d.ci)&&j===d.ci,wrong=showAnswerState&&d.chosen===j&&!correct;return `<div class="pnk-solution-option ${correct?'correct':''} ${wrong?'wrong':''}"><b>${'ABCD'[j]}.</b> ${esc(o)} ${correct?'✓':''} ${wrong?'✕':''}</div>`;}).join('')}</div></article>`;
+   <div class="pnk-solution-options">${d.opts.map((o,j)=>{const isCorrect=Number.isFinite(d.ci)&&j===d.ci,chosen=d.chosen===j,wrong=answersVisible&&chosen&&!isCorrect,correct=answersVisible&&isCorrect;return `<div class="pnk-solution-option ${correct?'correct':''} ${wrong?'wrong':''} ${chosen?'student-selected':''}"><b>${'ABCD'[j]}.</b> ${esc(o)} ${correct?'✓':''} ${wrong?'✕':''} ${chosen?'<span class="pnk-student-choice-mark">✓ Your choice</span>':''}</div>`;}).join('')}</div></article>`;
  };
  const explanation=i=>{const d=getData(i);return `<div class="pnk-solution-explanation-block" ${fullMode?'':'id="pnkCurrentExplanation"'}><b>व्याख्या / Explanation</b><p>${esc(d.explanation||'Explanation उपलब्ध नहीं है।')}</p></div>`;};
  const backToScorecard=()=>{root.hidden=true;scorecard.hidden=false;scorecard.scrollIntoView({behavior:'auto',block:'start'});};
@@ -2449,12 +2450,12 @@ function renderSolutions(rows){
    <button type="button" id="pnkSolutionBack" class="pnk-solution-mode-btn">← Back</button>
    <button type="button" id="pnkSingleMode" class="pnk-solution-mode-btn ${!fullMode?'active':''}">Single Solution</button>
    <button type="button" id="pnkFullMode" class="pnk-solution-mode-btn ${fullMode?'active':''}">Full Solution</button>
-   <button type="button" id="pnkNextPreview" class="pnk-solution-mode-btn" ${active>=current.questions.length-1?'disabled':''}>Next Preview →</button>
+   <button type="button" id="pnkNextPreview" class="pnk-solution-mode-btn" ${active>=current.questions.length-1?'disabled':''}>Next Preview →</button><button type="button" id="pnkSolutionToggleAnswers" class="pnk-solution-mode-btn">${answersVisible?'Hide Answer':'Show Answer'}</button>
   </div>`;
   if(fullMode){
    root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Full Solution / पूरा समाधान</div><div class="pnk-full-solution-grid">${current.questions.map((_,i)=>card(i)+explanation(i)).join('')}</div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionTop">↑ Top</button></div>`;
   }else{
-   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Single Solution / एक-एक प्रश्न</div>${card(active)}<div class="pnk-solution-single-nav pnk-solution-footer-controls"><button type="button" id="pnkSolutionPrev" ${active===0?'disabled':''}>← Previous</button><button type="button" id="pnkSolutionHide" aria-pressed="${detailsVisible}">${detailsVisible?'Hide':'Show'} Explanation</button><button type="button" id="pnkSolutionNext" ${active===current.questions.length-1?'disabled':''}>Next →</button></div>${detailsVisible?explanation(active):''}<div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button></div>`;
+   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Single Solution / एक-एक प्रश्न</div>${card(active)}${explanation(active)}<div class="pnk-solution-single-nav pnk-solution-footer-controls"><button type="button" id="pnkSolutionPrev" ${active===0?'disabled':''}>← Previous</button><button type="button" id="pnkSolutionNext" ${active===current.questions.length-1?'disabled':''}>Next →</button></div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button></div>`;
   }
   $('pnkSolutionBack')?.addEventListener('click',backToScorecard);
   $('pnkSolutionBackBottom')?.addEventListener('click',backToScorecard);
@@ -2463,7 +2464,7 @@ function renderSolutions(rows){
   $('pnkNextPreview')?.addEventListener('click',()=>{if(fullMode)fullMode=false;next();});
   $('pnkSolutionPrev')?.addEventListener('click',prev);
   $('pnkSolutionNext')?.addEventListener('click',next);
-  $('pnkSolutionHide')?.addEventListener('click',()=>{detailsVisible=!detailsVisible;paint();});
+  $('pnkSolutionToggleAnswers')?.addEventListener('click',()=>{answersVisible=!answersVisible;paint();});
   $('pnkSolutionTop')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
  };
  paint();
@@ -2987,7 +2988,7 @@ setMode('student'); setAuthMode('login');
     list.innerHTML=manualQuestions.map((q,i)=>{
       const title=q.question.en||q.question.hi,opts=q.options.en.every(Boolean)?q.options.en:q.options.hi,ex=q.explanation.en||q.explanation.hi;
       const langs=[q.question.hi?'Q हिंदी':'',q.question.en?'Q English':'',q.options.hi.every(Boolean)?'Options हिंदी':'',q.options.en.every(Boolean)?'Options English':'',q.explanation.hi?'Explanation हिंदी':'',q.explanation.en?'Explanation English':''].filter(Boolean).join(' • ');
-      return `<article class="manual-question-item"><div class="manual-question-item-head"><b>Q${i+1}. ${esc(title)}</b><span class="tiny">${esc(langs)} • Correct: ${'ABCD'[q.correctIndex]}</span></div><div class="tiny">${opts.map((o,j)=>`${'ABCD'[j]}. ${esc(o)}`).join(' | ')}</div><div class="tiny">Explanation: ${esc(ex)}</div>${q.section?`<div class="tiny">Section: ${esc(q.section)}</div>`:''}<div class="manual-question-item-actions"><button type="button" class="btn btn-soft" data-manual-edit="${i}">Edit</button><button type="button" class="btn btn-soft" data-manual-delete="${i}">Delete</button></div></article>`;
+      return `<article class="manual-question-item"><div class="manual-question-item-head"><b>Q${i+1}. ${esc(title)}</b><span class="tiny">${esc(langs)} • Correct: ${'ABCD'[q.correctIndex]}</span></div><div class="tiny">${opts.map((o,j)=>`${'ABCD'[j]}. ${esc(o)}`).join(' | ')}</div><div class="tiny">Explanation: ${esc(ex)}</div>${q.section?`<div class="tiny">Section: ${esc(q.section)}</div>`:''}<div class="tiny">Individual time: ${Number(q.targetSeconds)||0} sec</div><div class="manual-question-item-actions"><button type="button" class="btn btn-soft" data-manual-edit="${i}">Edit</button><button type="button" class="btn btn-soft" data-manual-delete="${i}">Delete</button></div></article>`;
     }).join('');
   }
   function clearManualEditor(){
@@ -3490,12 +3491,12 @@ setMode('student'); setAuthMode('login');
       questions.forEach((q,i)=>{try{detectQuestionLanguage(q);validateQuestionForPolicy(q,languageMode,i);}catch(e){throw new Error(e.message.startsWith('प्रश्न')?e.message:`प्रश्न ${i+1}: ${e.message}`);}});
       const description=[`PNK_LANGUAGE_MODE=${languageMode}`,`Exam: ${$('testExam').selectedOptions[0]?.textContent||''}`,`Type: ${$('testKind').value}`,`Chapter: ${$('testChapter').value.trim()}`,`Language: ${languageMode}`].join('\n');
       const edgeQuestions=questions.map(q=>({
-        question_text:JSON.stringify({hi:q.question.hi,en:q.question.en,section:q.section||'',targetSeconds:0}),
+        question_text:JSON.stringify({hi:q.question.hi,en:q.question.en,section:q.section||'',targetSeconds:Number(q.targetSeconds)||0}),
         options:{hi:q.options.hi,en:q.options.en},
         correct_answer:String(q.correctIndex),
         explanation:JSON.stringify({hi:q.explanation.hi,en:q.explanation.en})
       }));
-      await managerRequest({action:'admin_save_test',exam_category_id:$('testExam').value,title:$('testTitle').value.trim(),subject:$('testSubject').value.trim(),language_mode:languageMode==='en'?'english_only':languageMode==='hi'?'hindi_only':languageMode==='both'?'bilingual':'auto',description,duration_minutes:Number($('testDurationMinutes').value||0),access_type:access,price:access==='premium'?Number($('testPrice').value||0):0,is_published:$('testPublishStatus').value==='true',marks_per_question:Number($('testPositiveMarks')?.value||1),negative_marking_enabled:$('testNegativeEnabled')?.value==='true',negative_marks:Number($('testNegativeMarks')?.value||0),unanswered_penalty:Number($('testUnansweredPenalty')?.value||0),target_seconds:0,questions:edgeQuestions});
+      await managerRequest({action:'admin_save_test',exam_category_id:$('testExam').value,title:$('testTitle').value.trim(),subject:$('testSubject').value.trim(),language_mode:languageMode==='en'?'english_only':languageMode==='hi'?'hindi_only':languageMode==='both'?'bilingual':'auto',description,duration_minutes:Number($('testDurationMinutes').value||0),access_type:access,price:access==='premium'?Number($('testPrice').value||0):0,is_published:$('testPublishStatus').value==='true',marks_per_question:Number($('testPositiveMarks')?.value||1),negative_marking_enabled:$('testNegativeEnabled')?.value==='true',negative_marks:Number($('testNegativeMarks')?.value||0),unanswered_penalty:Number($('testUnansweredPenalty')?.value||0),target_seconds:Number($('testQuestionTargetSeconds')?.value||0),questions:edgeQuestions});
       HTMLFormElement.prototype.reset.call(form);manualQuestions=[];clearManualEditor();renderManualQuestions();msg('testMessage','Test और '+edgeQuestions.length+' Questions Supabase में सेव हो गए।');
       await loadTests();
     }catch(e){console.error('Test save:',e);msg('testMessage','Test सेव नहीं हुआ: '+e.message,true);}
@@ -4044,7 +4045,7 @@ body.test-active .pnk-demo-timer b{font-size:clamp(17px,2vw,23px)!important;font
 body.test-active .pnk-individual-timer{background:#e8f1fc!important;color:#174f91!important;border:1px solid #c6d9f0!important}
 body.test-active .pnk-individual-timer b{color:#123d70!important}
 body.test-active .pnk-individual-timer b.expired{color:#b42318!important}
-
+body.test-active #pnkQuestionTimerNote{font-size:9px!important;font-weight:700!important;color:#b42318!important;white-space:normal!important;text-align:center!important}
 body.test-active .pnk-demo-top button{min-width:0!important;min-height:42px!important;padding:7px 10px!important;font-size:12px!important;border-radius:9px!important;white-space:nowrap!important;touch-action:manipulation!important}
 body.test-active .pnk-demo-top .pnk-grid-toggle{background:#e8f1fc!important;color:#174f91!important;border:1px solid #c6d9f0!important}
 body.test-active .pnk-demo-top .pnk-submit-btn{background:#c93642!important;color:#fff!important;border:1px solid #c93642!important}
@@ -4328,226 +4329,14 @@ body.test-active .pnk-full-solution-grid{gap:10px!important}
 }
 </style>
 
-
-<style id="pnk-user-requested-mocktest-navigation-and-solution-fix">
-/* Mock test: keep navigation visible while long questions and the question grid use their own scroll areas. */
-@media (max-width: 760px) {
-  body.test-active #testRunner {
-    height: 100dvh !important;
-    min-height: 100dvh !important;
-    max-height: 100dvh !important;
-    overflow: hidden !important;
-  }
-  body.test-active .pnk-demo-runner.pnk-compact-exam {
-    position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: 100% !important;
-    overflow: hidden !important;
-    gap: 6px !important;
-    padding: 6px 6px max(6px, env(safe-area-inset-bottom)) !important;
-    box-sizing: border-box !important;
-  }
-  body.test-active .pnk-compact-exam .pnk-demo-top {
-    position: relative !important;
-    z-index: 40 !important;
-    flex: 0 0 auto !important;
-  }
-  /* The grid floats over the question instead of pushing the navigation below the viewport. */
-  body.test-active .pnk-compact-exam .pnk-demo-grid:not([hidden]) {
-    position: absolute !important;
-    top: 48px !important;
-    left: 7px !important;
-    right: 7px !important;
-    z-index: 60 !important;
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    max-height: min(32dvh, 230px) !important;
-    overflow-y: auto !important;
-    padding: 8px !important;
-    border: 1px solid #cbd8e7 !important;
-    border-radius: 12px !important;
-    background: #fff !important;
-    box-shadow: 0 10px 28px rgba(20, 40, 65, .22) !important;
-  }
-  body.test-active .pnk-compact-exam .pnk-demo-question {
-    position: relative !important;
-    flex: 1 1 0% !important;
-    min-height: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain !important;
-    justify-content: flex-start !important;
-    padding: 10px !important;
-  }
-  body.test-active .pnk-compact-exam .pnk-demo-question h3 {
-    flex: 0 0 auto !important;
-    overflow-wrap: anywhere !important;
-  }
-  body.test-active .pnk-compact-exam .pnk-demo-option {
-    flex: 0 0 auto !important;
-    min-height: 42px !important;
-    height: auto !important;
-    overflow-wrap: anywhere !important;
-  }
-  body.test-active .pnk-compact-exam .pnk-demo-nav.pnk-three-nav {
-    position: relative !important;
-    z-index: 45 !important;
-    display: grid !important;
-    flex: 0 0 auto !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 5px !important;
-    margin: 0 !important;
-    padding: 5px 0 max(5px, env(safe-area-inset-bottom)) !important;
-    background: #f5f7f9 !important;
-  }
-  body.test-active .pnk-compact-exam .pnk-demo-nav.pnk-three-nav button {
-    min-width: 0 !important;
-    min-height: 42px !important;
-    white-space: normal !important;
-  }
-  body.test-active .pnk-compact-exam #pnkAnswerStatus {
-    flex: 0 0 auto !important;
-    max-height: 24px !important;
-    overflow: hidden !important;
-  }
-}
-/* Solutions use the document's full vertical scroll; long explanations are never clipped. */
-body.test-active .pnk-result-view,
-body.test-active #pnkLiveSolutionArea {
-  height: auto !important;
-  min-height: 100dvh !important;
-  max-height: none !important;
-  overflow: visible !important;
-}
-body.test-active .pnk-full-solution-grid,
-body.test-active .pnk-solution-explanation-block {
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
-}
-body.test-active .pnk-solution-explanation-block p {
-  white-space: pre-wrap !important;
-  overflow-wrap: anywhere !important;
-}
-body.test-active .pnk-solution-single-nav {
-  position: relative !important;
-  z-index: 2 !important;
-}
+<style id="pnk-stopwatch-solution-scroll-fix">
+body.test-active #testRunner:has(.pnk-result-view){height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
+body.test-active .pnk-result-view{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;padding-bottom:24px!important}
+body.test-active #pnkLiveSolutionArea{display:block;width:100%;height:auto;max-height:none;overflow:visible!important;padding-bottom:24px}
+body.test-active #pnkLiveSolutionArea[hidden]{display:none!important}
+body.test-active .pnk-solution-sticky-head{position:sticky!important;top:0!important}
+.pnk-solution-option.student-selected{outline:2px solid #4777b8;outline-offset:1px}
+.pnk-student-choice-mark{float:right;font-size:11px;font-weight:800;color:#315f94}
+.pnk-solution-sticky-head{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:520px){.pnk-solution-sticky-head{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}.pnk-solution-mode-btn{font-size:10px!important;padding:6px 3px!important}}
 </style>
-
-<style id="pnk-mock-question-fit-without-grid-changes">
-/* Mock test only: keep the existing grid/navigation behavior; fit question content to the viewport. */
-@media (max-width: 760px) {
-  html:has(body.test-active), body.test-active {
-    height: 100% !important;
-    max-height: 100% !important;
-    overflow: hidden !important;
-    overscroll-behavior: none !important;
-  }
-  body.test-active #testRunner {
-    height: 100dvh !important;
-    min-height: 0 !important;
-    max-height: 100dvh !important;
-    overflow: hidden !important;
-  }
-  body.test-active .pnk-demo-runner.pnk-compact-exam {
-    box-sizing: border-box !important;
-    height: 100dvh !important;
-    min-height: 0 !important;
-    max-height: 100dvh !important;
-    overflow: hidden !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: clamp(4px, 1vh, 8px) !important;
-    padding: 5px 6px max(5px, env(safe-area-inset-bottom)) !important;
-  }
-  body.test-active .pnk-demo-top,
-  body.test-active .pnk-demo-nav.pnk-three-nav {
-    flex: 0 0 auto !important;
-    min-height: 0 !important;
-  }
-  body.test-active .pnk-demo-question {
-    box-sizing: border-box !important;
-    flex: 1 1 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: clamp(3px, .7vh, 7px) !important;
-    margin: 0 !important;
-    padding: clamp(7px, 2vw, 13px) !important;
-  }
-  body.test-active .pnk-demo-question h3 {
-    flex: 0 1 auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    overflow-wrap: anywhere !important;
-    font-size: clamp(12px, min(4.2vw, 2.35vh), 19px) !important;
-    line-height: 1.22 !important;
-    margin: 2px 0 4px !important;
-  }
-  body.test-active .pnk-demo-question .pnk-demo-option {
-    box-sizing: border-box !important;
-    flex: 1 1 0 !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    height: auto !important;
-    overflow: visible !important;
-    overflow-wrap: anywhere !important;
-    align-items: center !important;
-    margin: 2px 0 !important;
-    padding: clamp(5px, 1.5vw, 9px) clamp(7px, 2vw, 11px) !important;
-    font-size: clamp(11px, min(3.5vw, 2vh), 15px) !important;
-    line-height: 1.2 !important;
-  }
-  body.test-active .pnk-demo-question .pnk-demo-option span {
-    min-width: 0 !important;
-    overflow-wrap: anywhere !important;
-  }
-  body.test-active .pnk-demo-nav.pnk-three-nav {
-    margin: 0 !important;
-    padding: 0 0 max(3px, env(safe-area-inset-bottom)) !important;
-    gap: 5px !important;
-  }
-  body.test-active .pnk-demo-nav.pnk-three-nav button {
-    min-height: 38px !important;
-    padding: 6px 5px !important;
-    font-size: clamp(10px, 2.8vw, 12px) !important;
-  }
-}
-</style>
-
-<script id="pnk-auto-fit-live-question-text">
-(function(){
-  function fit(){
-    if(!document.body.classList.contains('test-active')) return;
-    const card=document.querySelector('body.test-active .pnk-demo-question');
-    if(!card) return;
-    const heading=card.querySelector('h3');
-    const options=[...card.querySelectorAll('.pnk-demo-option')];
-    if(!heading || !options.length) return;
-    heading.style.fontSize=''; options.forEach(el=>el.style.fontSize='');
-    let h=parseFloat(getComputedStyle(heading).fontSize)||18;
-    let o=options.map(el=>parseFloat(getComputedStyle(el).fontSize)||15);
-    let tries=0;
-    while(card.scrollHeight>card.clientHeight+1 && tries++<28){
-      if(h>10){h-=.5;heading.style.fontSize=h+'px';}
-      options.forEach((el,i)=>{if(o[i]>9){o[i]-=.5;el.style.fontSize=o[i]+'px';}});
-    }
-  }
-  let scheduled=false;
-  function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;fit();});}
-  const mo=new MutationObserver(schedule);
-  function start(){if(document.body)mo.observe(document.body,{childList:true,subtree:true,characterData:true});schedule();}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-  window.addEventListener('resize',schedule,{passive:true});
-  document.addEventListener('click',e=>{if(e.target.closest('#pnkLiveNext,#pnkLivePrev,[data-live-q],.btn-grid-toggle'))setTimeout(schedule,50);});
-})();
-</script>
