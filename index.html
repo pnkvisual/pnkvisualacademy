@@ -3142,8 +3142,53 @@ setMode('student'); setAuthMode('login');
       const amount=document.createElement('p');amount.style.cssText='font-weight:800;font-size:20px;margin:0 0 10px';
       amount.textContent=price>0?`Full PDF Price: ₹${price.toLocaleString('en-IN')}`:'Full PDF खरीदने के लिए Admin से मूल्य की जानकारी लें।';
       const buy=document.createElement('button');buy.type='button';buy.className='btn btn-blue';buy.textContent='Buy Full PDF / पेमेंट करें';buy.style.width='100%';
-      buy.addEventListener('click',()=>alert('Online payment अभी चालू नहीं है। Razorpay का सुरक्षित Payment Verification जुड़ने के बाद ही भुगतान लिया जाएगा। अभी कोई पैसा न भेजें।'));
-      const note=document.createElement('p');note.className='tiny';note.textContent='पेमेंट अभी बंद है — यह बटन फिलहाल केवल सूचना देता है।';note.style.margin='9px 0 0';
+      const note=document.createElement('p');note.className='tiny';note.textContent='भुगतान Razorpay के सुरक्षित Checkout से होगा।';note.style.margin='9px 0 0';
+      buy.addEventListener('click',async()=>{
+        if(buy.dataset.paymentVerified==='true'){
+          buy.disabled=true;buy.textContent='PDF लिंक मिल रहा है…';
+          try{const full=await managerRequest({action:'get_pdf_url',pdf_id:button.dataset.studentPreviewPdf});if(!full?.signed_url)throw new Error('PDF लिंक नहीं मिला।');window.open(full.signed_url,'_blank','noopener,noreferrer');buy.textContent='पूरी PDF खोलें';}
+          catch(e){alert('PDF नहीं खुली: '+e.message);buy.textContent='फिर से कोशिश करें';}
+          finally{buy.disabled=false;}
+          return;
+        }
+        if(!db()) { alert('Supabase कनेक्शन उपलब्ध नहीं है।'); return; }
+        if(!(price>0)) { alert('इस PDF की कीमत सही सेट नहीं है। Admin से संपर्क करें।'); return; }
+        const oldText=buy.textContent;buy.disabled=true;buy.textContent='कृपया प्रतीक्षा करें…';
+        try{
+          const {data:authData,error:authError}=await db().auth.getUser();
+          if(authError)throw authError;
+          if(!authData?.user)throw new Error('पेमेंट करने से पहले Student Login करें।');
+          if(!window.Razorpay){
+            await new Promise((resolve,reject)=>{
+              const existing=document.querySelector('script[data-pnk-razorpay]');
+              if(existing){existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',()=>reject(new Error('Razorpay Checkout लोड नहीं हुआ।')),{once:true});return;}
+              const script=document.createElement('script');script.src='https://checkout.razorpay.com/v1/checkout.js';script.async=true;script.dataset.pnkRazorpay='1';script.onload=resolve;script.onerror=()=>reject(new Error('Razorpay Checkout लोड नहीं हुआ।'));document.head.appendChild(script);
+            });
+          }
+          const {data:orderData,error:orderError}=await db().functions.invoke('create_razorpay_order',{body:{item_type:'pdf',item_id:button.dataset.studentPreviewPdf}});
+          if(orderError)throw orderError;
+          if(!orderData?.success||!orderData?.order_id||!orderData?.key_id)throw new Error(orderData?.message||'Payment Order नहीं बन पाया।');
+          const checkout=new window.Razorpay({
+            key:orderData.key_id,amount:orderData.amount,currency:orderData.currency||'INR',order_id:orderData.order_id,
+            name:'PNK Visual Academy',description:title+' — Full PDF',
+            notes:{item_type:'pdf',item_id:button.dataset.studentPreviewPdf},
+            theme:{color:'#2563eb'},
+            handler:async function(response){
+              buy.disabled=true;buy.textContent='Payment verify हो रहा है…';
+              try{
+                const {data:verifyData,error:verifyError}=await db().functions.invoke('verify_razorpay_payment',{body:{razorpay_order_id:response.razorpay_order_id,razorpay_payment_id:response.razorpay_payment_id,razorpay_signature:response.razorpay_signature}});
+                if(verifyError)throw verifyError;
+                if(!verifyData?.success)throw new Error(verifyData?.message||'Payment verification सफल नहीं हुआ।');
+                note.textContent='भुगतान सफल और सत्यापित है। अब पूरी PDF खोल सकते हैं।';
+                buy.dataset.paymentVerified='true';buy.textContent='पूरी PDF खोलें';buy.disabled=false;buy.className='btn btn-blue';
+              }catch(e){console.error('Razorpay verification:',e);buy.textContent='Verification फिर करें';buy.disabled=false;note.textContent='Payment का सत्यापन पूरा नहीं हुआ। कृपया Admin से संपर्क करें; दोबारा भुगतान न करें।';alert('Payment verification में समस्या: '+e.message+' कृपया दोबारा भुगतान करने से पहले Admin से संपर्क करें।');}
+            },
+            modal:{ondismiss:function(){buy.disabled=false;buy.textContent=oldText;}}
+          });
+          checkout.on('payment.failed',function(response){buy.disabled=false;buy.textContent=oldText;const reason=response?.error?.description||'Payment पूरा नहीं हुआ।';alert('Payment असफल: '+reason+' आपके बैंक/कार्ड में राशि कटने का संदेश आए तो दोबारा भुगतान करने से पहले Admin से संपर्क करें।');});
+          checkout.open();
+        }catch(e){console.error('Razorpay order:',e);alert('Payment शुरू नहीं हो पाया: '+(e.message||'कृपया बाद में कोशिश करें।'));buy.disabled=false;buy.textContent=oldText;}
+      });
       payBox.append(h,p,amount,buy,note);pages.append(payBox);
     }
     modal.style.display='block';modal.setAttribute('aria-modal','true');modal.setAttribute('role','dialog');
