@@ -4997,3 +4997,26 @@ body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block[hidden] {
   }
 }
 </style>
+
+
+<style id="pnk-question-area-balanced-spacing-v9">
+/* Small, isolated spacing refinement inside the question card only. */
+@media (max-width: 760px) {
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-question {
+    padding: 20px 12px 14px !important;
+    gap: 6px !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-question h3 {
+    margin-top: 7px !important;
+    margin-bottom: 11px !important;
+    line-height: 1.4 !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-question .pnk-demo-option {
+    flex: 0 0 auto !important;
+    min-height: 60px !important;
+    margin: 5px 0 !important;
+    padding: 11px 12px !important;
+    align-items: center !important;
+  }
+}
+</style>
