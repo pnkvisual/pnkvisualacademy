@@ -2474,8 +2474,8 @@ function renderSolutions(rows){
   }
   const toolbar=`<div class="pnk-solution-sticky-head" role="toolbar" aria-label="Solution navigation">
    <button type="button" id="pnkSolutionBack" class="pnk-solution-mode-btn">← Back</button>
-   <button type="button" id="pnkSingleMode" class="pnk-solution-mode-btn ${!fullMode?'active':''}">Single Solution</button>
    <button type="button" id="pnkFullMode" class="pnk-solution-mode-btn ${fullMode?'active':''}">Full Solution</button>
+   <button type="button" id="pnkSingleMode" class="pnk-solution-mode-btn ${!fullMode?'active':''}">Single Solution</button>
   </div>`;
   if(fullMode){
    root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Full Solution / पूरा समाधान</div><div class="pnk-full-solution-grid">${current.questions.map((_,i)=>card(i)+explanation(i,false)).join('')}</div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionTop">↑ Top</button></div>`;
@@ -4471,7 +4471,7 @@ body.test-active #pnkLiveSolutionArea .pnk-demo-solution,
 body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block {
  height:auto!important; max-height:none!important; overflow:visible!important;
 }
-body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls { display:none!important; }
+/* Single Solution Previous / Hide-Show / Next controls stay visible. */
 body.test-active #pnkLiveSolutionArea .pnk-solution-sticky-head { position:sticky!important; top:0!important; z-index:1500!important; }
 .pnk-solution-choice-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
 @media(max-width:600px){
@@ -4479,5 +4479,127 @@ body.test-active #pnkLiveSolutionArea .pnk-solution-sticky-head { position:stick
  .pnk-solution-choice-grid button { min-width:0!important; min-height:125px!important; padding:12px!important; }
  .pnk-solution-choice-grid strong { font-size:15px!important; }
  .pnk-solution-choice-grid span { font-size:12px!important; }
+}
+</style>
+
+
+<style id="pnk-mobile-fullscreen-and-single-controls-v5">
+/* Mock test: fill the phone viewport without a dead strip below the controls. */
+@media (max-width: 760px) {
+  body.test-active #testRunner {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  body.test-active .pnk-demo-runner.pnk-compact-exam {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 5px 6px max(5px, env(safe-area-inset-bottom)) !important;
+    overflow: hidden !important;
+  }
+  body.test-active .pnk-demo-top {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+  body.test-active .pnk-demo-question {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 1 1 0% !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: clamp(10px, 2.8vw, 17px) !important;
+    overflow-y: auto !important;
+    gap: 5px !important;
+  }
+  body.test-active .pnk-demo-question h3 {
+    flex: 0 0 auto !important;
+    margin: 5px 0 8px !important;
+  }
+  body.test-active .pnk-demo-option {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    flex: 1 1 0% !important;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 3px 0 !important;
+    padding: 8px 10px !important;
+  }
+  body.test-active .pnk-demo-nav.pnk-three-nav {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 1px 0 0 !important;
+  }
+  body.test-active #pnkAnswerStatus { margin: 0 !important; }
+}
+
+/* Solution toolbar: Back | Full Solution | Single Solution (right aligned). */
+body.test-active #pnkLiveSolutionArea .pnk-solution-sticky-head {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr) !important;
+  gap: 6px !important;
+}
+body.test-active #pnkLiveSolutionArea #pnkSingleMode {
+  justify-self: end !important;
+  width: 100% !important;
+}
+
+/* Single Solution controls remain visible; Hide toggles answer marking and explanation together. */
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr) !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls button {
+  display: inline-flex !important;
+  visibility: visible !important;
+  min-height: 42px !important;
+}
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block[hidden] {
+  display: none !important;
+}
+@media (max-width: 520px) {
+  body.test-active #pnkLiveSolutionArea .pnk-solution-sticky-head {
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr) !important;
+    gap: 4px !important;
+    padding: 5px !important;
+  }
+  body.test-active #pnkLiveSolutionArea .pnk-solution-mode-btn {
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 6px 3px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+  body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr) !important;
+    gap: 4px !important;
+    padding: 5px !important;
+  }
+  body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls button {
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 6px 3px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
 }
 </style>
