@@ -4822,3 +4822,178 @@ body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block[hidden] {
   }
 }
 </style>
+
+
+<style id="pnk-mock-test-balanced-viewport-layout-v8">
+/* Mobile mock test: reserve a real row for both header and navigation footer. */
+@media (max-width: 760px) {
+  body.test-active #testRunner:not(:has(.pnk-result-view)) {
+    position: fixed !important;
+    inset: 0 !important;
+    box-sizing: border-box !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    transform: none !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) > .pnk-demo-runner.pnk-compact-exam {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 58px minmax(0, 1fr) 54px 12px !important;
+    grid-auto-flow: row !important;
+    align-content: stretch !important;
+    justify-content: stretch !important;
+    gap: 5px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 4px 6px max(5px, env(safe-area-inset-bottom)) !important;
+    overflow: hidden !important;
+    transform: none !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-top {
+    grid-row: 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,.72fr) minmax(0,.82fr) !important;
+    gap: 4px !important;
+    align-self: stretch !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 58px !important;
+    margin: 0 !important;
+    padding: 4px !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-top > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-top button {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 5px 3px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-question {
+    grid-row: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    gap: 4px !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-question-meta {
+    flex: 0 0 auto !important;
+    margin: 0 0 5px !important;
+    font-size: 13px !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-question h3 {
+    flex: 0 0 auto !important;
+    font-size: clamp(16px, 4.3vw, 20px) !important;
+    line-height: 1.35 !important;
+    margin: 3px 0 7px !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-option {
+    flex: 0 0 auto !important;
+    min-height: 52px !important;
+    margin: 4px 0 !important;
+    padding: 9px 10px !important;
+    gap: 9px !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-option b {
+    flex: 0 0 34px !important;
+    min-width: 34px !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-nav.pnk-three-nav {
+    grid-row: 3 !important;
+    position: relative !important;
+    inset: auto !important;
+    z-index: 50 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr) !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 3px 0 !important;
+    gap: 5px !important;
+    overflow: visible !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-nav.pnk-three-nav button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 5px 2px !important;
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    touch-action: manipulation !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) #pnkAnswerStatus {
+    grid-row: 4 !important;
+    min-height: 0 !important;
+    height: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-size: 9px !important;
+    line-height: 12px !important;
+  }
+
+  /* When question grid is opened, it gets a compact row; question remains scrollable. */
+  body.test-active #testRunner:not(:has(.pnk-result-view)) > .pnk-demo-runner.pnk-compact-exam:has(> .pnk-demo-grid:not([hidden])) {
+    grid-template-rows: 58px minmax(0,16dvh) minmax(0,1fr) 54px 12px !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-grid:not([hidden]) {
+    grid-row: 2 !important;
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+    max-height: 16dvh !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    overflow-y: auto !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-runner.pnk-compact-exam:has(> .pnk-demo-grid:not([hidden])) .pnk-demo-question {
+    grid-row: 3 !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-runner.pnk-compact-exam:has(> .pnk-demo-grid:not([hidden])) .pnk-demo-nav.pnk-three-nav {
+    grid-row: 4 !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) .pnk-demo-runner.pnk-compact-exam:has(> .pnk-demo-grid:not([hidden])) #pnkAnswerStatus {
+    grid-row: 5 !important;
+  }
+}
+</style>
