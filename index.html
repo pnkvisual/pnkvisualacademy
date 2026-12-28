@@ -2427,7 +2427,7 @@ function renderSolutions(rows){
  if(!root||!scorecard)return;
  root.hidden=false;scorecard.hidden=true;
  const byId=new Map((rows||[]).map(x=>[x.question_id||x.id,x]));
- let active=0,answersVisible=true,fullMode=false;
+ let active=0,answersVisible=true,fullMode=null;
  const getData=i=>{
   const q=current.questions[i],row=byId.get(q.id)||rows?.[i]||{};
   const rawCorrect=row.correct_index??row.correct_answer_index??row.correct_option_index??row.correct_answer??row.answer??q.correct_index??q.correct_answer_index??q.correct_answer;
@@ -2454,32 +2454,43 @@ function renderSolutions(rows){
   return `<article class="pnk-demo-solution" id="pnkSolutionQuestion${i}"><div class="pnk-solution-qhead"><b>Question ${i+1} of ${current.questions.length}</b><span>${d.chosen==null?'Not Attempted':'Your Answer: '+('ABCD'[d.chosen]||'—')}</span></div><b>${esc(d.questionText)}</b>
    <div class="pnk-solution-options">${d.opts.map((o,j)=>{const isCorrect=Number.isFinite(d.ci)&&j===d.ci,chosen=d.chosen===j,isWrongChoice=answersVisible&&chosen&&!isCorrect,showCorrect=answersVisible&&isCorrect,showWrong=answersVisible&&isWrongChoice;return `<div class="pnk-solution-option ${showCorrect?'correct':''} ${showWrong?'wrong':''} ${chosen?'student-selected':''}"><b>${'ABCD'[j]}.</b> ${esc(o)} ${showCorrect?'✓':''} ${showWrong?'✕':''} ${chosen?'<span class="pnk-student-choice-mark">Your choice</span>':''}</div>`;}).join('')}</div></article>`;
  };
- const explanation=i=>{
+ const explanation=(i,showControls=true)=>{
   const d=getData(i);
-  return `${navControls(i)}<div class="pnk-solution-explanation-block" ${answersVisible?'':'hidden'}><b>व्याख्या / Explanation</b><p>${esc(d.explanation||'Explanation उपलब्ध नहीं है।')}</p></div>`;
+  return `${showControls?navControls(i):''}<div class="pnk-solution-explanation-block" ${(!fullMode&&!answersVisible)?'hidden':''}><b>व्याख्या / Explanation</b><p>${esc(d.explanation||'Explanation उपलब्ध नहीं है।')}</p></div>`;
  };
  const backToScorecard=()=>{root.hidden=true;scorecard.hidden=false;scorecard.scrollIntoView({behavior:'auto',block:'start'});};
  const next=()=>{active=Math.min(current.questions.length-1,active+1);paint();};
  const prev=()=>{active=Math.max(0,active-1);paint();};
  const paint=()=>{
+  if(fullMode===null){
+   root.innerHTML=`<div class="pnk-solution-mode-caption">Choose Solution Mode / समाधान चुनें</div>
+    <div class="pnk-solution-choice-grid">
+     <button type="button" id="pnkChooseFull"><strong>Full Solution / पूरा समाधान</strong><span>बायाँ विकल्प — सभी प्रश्न, उत्तर और Explanation एक ही पेज पर स्क्रॉल करके देखें।</span></button>
+     <button type="button" id="pnkChooseSingle"><strong>Single Solution / एक-एक प्रश्न</strong><span>दायाँ विकल्प — Previous, Next और Hide / Show के साथ प्रश्न देखें।</span></button>
+    </div>`;
+   $('pnkChooseFull')?.addEventListener('click',()=>{fullMode=true;answersVisible=true;paint();window.scrollTo({top:0,behavior:'auto'});});
+   $('pnkChooseSingle')?.addEventListener('click',()=>{fullMode=false;answersVisible=true;paint();window.scrollTo({top:0,behavior:'auto'});});
+   return;
+  }
   const toolbar=`<div class="pnk-solution-sticky-head" role="toolbar" aria-label="Solution navigation">
    <button type="button" id="pnkSolutionBack" class="pnk-solution-mode-btn">← Back</button>
    <button type="button" id="pnkSingleMode" class="pnk-solution-mode-btn ${!fullMode?'active':''}">Single Solution</button>
    <button type="button" id="pnkFullMode" class="pnk-solution-mode-btn ${fullMode?'active':''}">Full Solution</button>
-   <span class="pnk-solution-mode-status">${answersVisible?'Answers & Explanation: Show':'Answers & Explanation: Hide'}</span>
   </div>`;
   if(fullMode){
-   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Full Solution / पूरा समाधान</div><div class="pnk-full-solution-grid">${current.questions.map((_,i)=>card(i)+explanation(i)).join('')}</div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionTop">↑ Top</button></div>`;
+   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Full Solution / पूरा समाधान</div><div class="pnk-full-solution-grid">${current.questions.map((_,i)=>card(i)+explanation(i,false)).join('')}</div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionTop">↑ Top</button></div>`;
   }else{
-   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Single Solution / एक-एक प्रश्न</div>${card(active)}${explanation(active)}<div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button></div>`;
+   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Single Solution / एक-एक प्रश्न</div>${card(active)}${explanation(active,true)}<div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button></div>`;
   }
   $('pnkSolutionBack')?.addEventListener('click',backToScorecard);
   $('pnkSolutionBackBottom')?.addEventListener('click',backToScorecard);
   $('pnkSingleMode')?.addEventListener('click',()=>{fullMode=false;paint();window.scrollTo({top:0,behavior:'auto'});});
-  $('pnkFullMode')?.addEventListener('click',()=>{fullMode=true;paint();window.scrollTo({top:0,behavior:'auto'});});
-  root.querySelectorAll('[data-solution-prev]').forEach(b=>b.addEventListener('click',()=>{active=Math.max(0,Number(b.dataset.solutionPrev)-1);fullMode=false;paint();window.scrollTo({top:0,behavior:'auto'});}));
-  root.querySelectorAll('[data-solution-next]').forEach(b=>b.addEventListener('click',()=>{active=Math.min(current.questions.length-1,Number(b.dataset.solutionNext)+1);fullMode=false;paint();window.scrollTo({top:0,behavior:'auto'});}));
-  root.querySelectorAll('[data-solution-toggle]').forEach(b=>b.addEventListener('click',()=>{answersVisible=!answersVisible;paint();}));
+  $('pnkFullMode')?.addEventListener('click',()=>{fullMode=true;answersVisible=true;paint();window.scrollTo({top:0,behavior:'auto'});});
+  if(!fullMode){
+   root.querySelectorAll('[data-solution-prev]').forEach(b=>b.addEventListener('click',()=>{active=Math.max(0,Number(b.dataset.solutionPrev)-1);paint();window.scrollTo({top:0,behavior:'auto'});}));
+   root.querySelectorAll('[data-solution-next]').forEach(b=>b.addEventListener('click',()=>{active=Math.min(current.questions.length-1,Number(b.dataset.solutionNext)+1);paint();window.scrollTo({top:0,behavior:'auto'});}));
+   root.querySelectorAll('[data-solution-toggle]').forEach(b=>b.addEventListener('click',()=>{answersVisible=!answersVisible;paint();}));
+  }
   $('pnkSolutionTop')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
  };
  paint();
@@ -4442,5 +4453,31 @@ body.test-active #pnkLiveSolutionArea .pnk-solution-sticky-head{
 @media(max-width:520px){
  body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls{gap:5px!important;padding:6px!important}
  body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls button{font-size:11px!important;padding:6px 3px!important}
+}
+</style>
+
+<style id="pnk-full-solution-continuous-scroll-v4">
+/* Full Solution: use the document's natural vertical scroll, never a nested/fixed scroll panel. */
+html:has(body.test-active) { height:auto!important; min-height:100%!important; overflow-y:auto!important; }
+body.test-active { height:auto!important; min-height:100vh!important; max-height:none!important; overflow-y:auto!important; overflow-x:hidden!important; }
+body.test-active #testRunner,
+body.test-active #testRunner .pnk-result-view,
+body.test-active #pnkLiveSolutionArea {
+ height:auto!important; min-height:0!important; max-height:none!important;
+ overflow:visible!important; overflow-y:visible!important; position:relative!important;
+}
+body.test-active #pnkLiveSolutionArea .pnk-full-solution-grid,
+body.test-active #pnkLiveSolutionArea .pnk-demo-solution,
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block {
+ height:auto!important; max-height:none!important; overflow:visible!important;
+}
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls { display:none!important; }
+body.test-active #pnkLiveSolutionArea .pnk-solution-sticky-head { position:sticky!important; top:0!important; z-index:1500!important; }
+.pnk-solution-choice-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+@media(max-width:600px){
+ .pnk-solution-choice-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important; }
+ .pnk-solution-choice-grid button { min-width:0!important; min-height:125px!important; padding:12px!important; }
+ .pnk-solution-choice-grid strong { font-size:15px!important; }
+ .pnk-solution-choice-grid span { font-size:12px!important; }
 }
 </style>
