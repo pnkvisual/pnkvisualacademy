@@ -2444,9 +2444,7 @@ function renderSolutions(rows){
   const ex=languageField(row.explanation),hi=ex.hi||q.whyHi||'',en=ex.en||q.whyEn||'';
   return {q,ci,chosen,opts,questionText,explanation:lang==='hi'?(hi||en):(en||hi)};
  };
- const navControls=(i)=>fullMode
-  ? `<div class="pnk-solution-explanation-controls pnk-full-solution-controls"><button type="button" data-solution-toggle="${i}" class="pnk-solution-toggle-inline">${answersVisible?'Hide':'Show'} Answers & Explanation</button></div>`
-  : `<div class="pnk-solution-single-nav pnk-solution-explanation-controls">
+ const navControls=(i)=>`<div class="pnk-solution-single-nav pnk-solution-explanation-controls">
    <button type="button" data-solution-prev="${i}" ${i===0?'disabled':''}>← Previous</button>
    <button type="button" data-solution-toggle="${i}" class="pnk-solution-toggle-inline">${answersVisible?'Hide':'Show'}</button>
    <button type="button" data-solution-next="${i}" ${i===current.questions.length-1?'disabled':''}>Next →</button>
@@ -2477,16 +2475,14 @@ function renderSolutions(rows){
   }
   $('pnkSolutionBack')?.addEventListener('click',backToScorecard);
   $('pnkSolutionBackBottom')?.addEventListener('click',backToScorecard);
-  $('pnkSingleMode')?.addEventListener('click',()=>{fullMode=false;paint();requestAnimationFrame(()=>root.scrollIntoView({behavior:'auto',block:'start'}));});
-  $('pnkFullMode')?.addEventListener('click',()=>{fullMode=true;paint();requestAnimationFrame(()=>root.scrollIntoView({behavior:'auto',block:'start'}));});
+  $('pnkSingleMode')?.addEventListener('click',()=>{fullMode=false;paint();window.scrollTo({top:0,behavior:'auto'});});
+  $('pnkFullMode')?.addEventListener('click',()=>{fullMode=true;paint();window.scrollTo({top:0,behavior:'auto'});});
   root.querySelectorAll('[data-solution-prev]').forEach(b=>b.addEventListener('click',()=>{active=Math.max(0,Number(b.dataset.solutionPrev)-1);fullMode=false;paint();window.scrollTo({top:0,behavior:'auto'});}));
   root.querySelectorAll('[data-solution-next]').forEach(b=>b.addEventListener('click',()=>{active=Math.min(current.questions.length-1,Number(b.dataset.solutionNext)+1);fullMode=false;paint();window.scrollTo({top:0,behavior:'auto'});}));
   root.querySelectorAll('[data-solution-toggle]').forEach(b=>b.addEventListener('click',()=>{answersVisible=!answersVisible;paint();}));
   $('pnkSolutionTop')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
  };
  paint();
- // Bring the solution area into view after Submit, then allow the document to scroll naturally.
- requestAnimationFrame(()=>{root.scrollIntoView({behavior:'auto',block:'start'});window.scrollTo({top:0,behavior:'auto'});});
 }
 function exitToList(){clearInterval(questionTimer);questionTimer=null;document.body.classList.remove('test-active');runner.style.display='none';runner.innerHTML='';header.classList.remove('hidden');renderSlots(mode,selectedSubject);}
 window.selectTestCategory=openExam;window.resetTestCategories=backToCategories;window.backToExamChoices=backToCategories;window.backToSubjects=()=>mode==='subject'?openSubjects():openExam(selectedExam);
@@ -4446,46 +4442,5 @@ body.test-active #pnkLiveSolutionArea .pnk-solution-sticky-head{
 @media(max-width:520px){
  body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls{gap:5px!important;padding:6px!important}
  body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls button{font-size:11px!important;padding:6px 3px!important}
-}
-</style>
-
-<style id="pnk-solution-document-scroll-final-v4">
-/* After Submit, the result and both solution modes must use the document's full natural height.
-   Earlier exam styles make #testRunner fixed to the viewport with overflow hidden; neutralize them here. */
-html:has(body.test-active) { height:auto!important; overflow-y:auto!important; }
-body.test-active {
-  position:static!important; height:auto!important; min-height:100vh!important; min-height:100dvh!important;
-  max-height:none!important; overflow-x:hidden!important; overflow-y:auto!important;
-}
-body.test-active .wrap,
-body.test-active #tests,
-body.test-active #tests>.test-zone-panel,
-body.test-active #tests>.panel,
-body.test-active #testRunner,
-body.test-active #testRunner:has(.pnk-result-view),
-body.test-active .pnk-result-view,
-body.test-active #pnkLiveSolutionArea {
-  position:static!important; inset:auto!important; transform:none!important;
-  width:100%!important; height:auto!important; min-height:0!important; max-height:none!important;
-  overflow:visible!important; overflow-y:visible!important; overflow-x:visible!important;
-}
-body.test-active #testRunner { display:block!important; }
-body.test-active .pnk-result-view { display:block!important; }
-body.test-active #pnkLiveSolutionArea[hidden] { display:none!important; }
-body.test-active #pnkLiveSolutionArea .pnk-full-solution-grid {
-  display:flex!important; flex-direction:column!important; height:auto!important;
-  min-height:0!important; max-height:none!important; overflow:visible!important;
-}
-body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block {
-  display:block!important; height:auto!important; min-height:0!important; max-height:none!important;
-  overflow:visible!important; overflow-y:visible!important; overscroll-behavior:auto!important;
-  -webkit-overflow-scrolling:auto!important; white-space:normal!important;
-}
-body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block[hidden] { display:none!important; }
-body.test-active #pnkLiveSolutionArea .pnk-full-solution-controls {
-  display:flex!important; justify-content:center!important; width:100%!important;
-}
-body.test-active #pnkLiveSolutionArea .pnk-full-solution-controls button {
-  min-width:min(100%,260px)!important;
 }
 </style>
