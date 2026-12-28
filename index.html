@@ -189,7 +189,7 @@ body.student-authenticated #headerProfileButton,body.admin-authenticated #header
 <div class="manual-question-builder" id="manualQuestionBuilder">
   <div class="manual-question-heading"><b>✍️ Manual Question Creator</b><span id="manualQuestionCount">0 Questions Added</span></div>
   <label>Admin Question Limit (खाली छोड़ें = कोई तय सीमा नहीं)<input id="manualQuestionLimit" type="number" min="1" step="1" placeholder="जैसे 25, 100, 200 या अपनी संख्या"></label>
-  <div class="admin-box" style="margin:10px 0;padding:12px"><b>📥 Smart Bulk Paste — Auto Detect</b><p class="tiny">Question, A-D Options और Explanation की भाषा अलग-अलग पहचानी जाएगी। English प्रश्न में हिंदी Explanation या हिंदी प्रश्न में English Explanation भी चलेगा। दूसरी भाषा भरना जरूरी नहीं है।</p><textarea id="manualBulkPaste" rows="10" placeholder="Q1.
+  <div class="admin-box" style="margin:10px 0;padding:12px"><b>📥 Smart Bulk Paste — Auto Detect</b><p class="tiny">एक ही बॉक्स में English और हिंदी प्रश्न, A-D विकल्प तथा दोनों भाषाओं की Explanation पेस्ट करें। Auto-Fill दोनों भाषाओं को अलग-अलग पहचानकर एक ही प्रश्न में सेव करेगा। विद्यार्थी टेस्ट के ऊपर English / हिंदी Toggle से पूरा प्रश्न, सभी विकल्प और Explanation बदल सकेंगे।</p><textarea id="manualBulkPaste" rows="10" placeholder="Q1.
 Question: Choose the synonym of Abundant.
 A. Scarce
 B. Plentiful
@@ -3077,25 +3077,46 @@ setMode('student'); setAuthMode('login');
     applyManualLanguageMode();manualEditingIndex=index;$('manualAddQuestion').textContent='Update Question';$('manualCancelEdit').hidden=false;$('manualQuestionBuilder').scrollIntoView({behavior:'smooth',block:'center'});
   }
   function parseBulkQuestions(raw){
-    const normalized=String(raw||'').replace(/\r/g,'').trim();if(!normalized)throw new Error('पहले Bulk Paste बॉक्स में प्रश्न डालें।');
-    const sources=normalized.split(/(?=^\s*Q(?:uestion)?\s*\d+\s*[.)]\s*)/im).map(x=>x.trim()).filter(Boolean);
+    const normalized=String(raw||'').replace(/\r/g,'').trim();
+    if(!normalized)throw new Error('पहले Bulk Paste बॉक्स में प्रश्न डालें।');
+    // Accept Q1 / Question 1 / प्रश्न 1 as question boundaries.
+    const hasEnglishNumbering=/^\s*(?:Q(?:uestion)?\s*\d+\s*[.)]?)/im.test(normalized);
+    const boundary=hasEnglishNumbering?/(?=^\s*Q(?:uestion)?\s*\d+\s*[.)]?\s*)/im:/(?=^\s*प्रश्न\s*\d+\s*[.)]?\s*)/im;
+    const sources=normalized.split(boundary).map(x=>x.trim()).filter(Boolean);
     const parsed=[];
     for(let bi=0;bi<sources.length;bi++){
-      const lines=sources[bi].split('\n'),f={qhi:'',qen:'',exhi:'',exen:'',ahi:'',aen:'',bhi:'',ben:'',chi:'',cen:'',dhi:'',den:''};let cur='';
-      const add=(key,value)=>{f[key]=(f[key]+' '+value).trim();};
+      const lines=sources[bi].split('\n'),f={qhi:'',qen:'',exhi:'',exen:'',ahi:'',aen:'',bhi:'',ben:'',chi:'',cen:'',dhi:'',den:''};
+      let cur='';
+      const add=(key,value)=>{const v=String(value||'').trim();if(v)f[key]=(f[key]+' '+v).trim();};
       for(const rawLine of lines){
         const line=rawLine.trim();if(!line||/^[-—_*]{3,}$/.test(line))continue;let m;
-        if(m=line.match(/^(?:Question\s*(Hindi|HI|English|EN)?|प्रश्न)\s*:\s*(.*)$/i)){cur='q'+(m[1]&&/^(Hindi|HI)$/i.test(m[1])?'hi':m[1]&&/^(English|EN)$/i.test(m[1])?'en':hasHindiScript(m[2])?'hi':'en');add(cur,m[2]);continue;}
-        if(m=line.match(/^([ABCD])(?:\s*\((Hindi|English)\)|\s+(Hindi|English))?\s*:\s*(.*)$/i)){const lang=m[2]||m[3]||(hasHindiScript(m[4])?'Hindi':'English');cur=m[1].toLowerCase()+(lang.toLowerCase()==='hindi'?'hi':'en');add(cur,m[4]);continue;}
-        if(m=line.match(/^([ABCD])\.\s*(.*)$/i)){cur=m[1].toLowerCase()+(hasHindiScript(m[2])?'hi':'en');add(cur,m[2]);continue;}
-        if(m=line.match(/^(?:Correct\s*Answer|Answer|सही\s*उत्तर)\s*:\s*([ABCD])\b/i)){cur='';f.answer=m[1].toUpperCase();continue;}
-        if(m=line.match(/^(?:Explanation\s*(Hindi|HI|English|EN)?|व्याख्या)\s*:\s*(.*)$/i)){cur='ex'+(m[1]&&/^(Hindi|HI)$/i.test(m[1])?'hi':m[1]&&/^(English|EN)$/i.test(m[1])?'en':hasHindiScript(m[2])?'hi':'en');add(cur,m[2]);continue;}
-        if(m=line.match(/^Q(?:uestion)?\s*\d+\s*[.)]?\s*(.*)$/i)){cur=hasHindiScript(m[1])?'qhi':'qen';add(cur,m[1]);continue;}
+        // Question labels with optional language in parentheses or after a dash.
+        if(m=line.match(/^(?:Question|प्रश्न)\s*(?:\((Hindi|हिंदी|HI|English|EN)\)|[-–]\s*(Hindi|हिंदी|HI|English|EN))?\s*\d*\s*[:.)-]?\s*(.*)$/i)){
+          const explicit=m[1]||m[2]||'';const body=m[3]||'';
+          const isHi=/^(Hindi|हिंदी|HI)$/i.test(explicit)||(!explicit&&hasHindiScript(body));
+          cur='q'+(isHi?'hi':'en');add(cur,body);continue;
+        }
+        // A. English text and A. हिंदी पाठ are both accepted; also A (Hindi): ...
+        if(m=line.match(/^([ABCD])\s*(?:\((Hindi|हिंदी|English|EN)\))?\s*[:.)-]\s*(.*)$/i)){
+          const explicit=m[2]||'';const body=m[3]||'';
+          const isHi=/^(Hindi|हिंदी)$/i.test(explicit)||(!explicit&&hasHindiScript(body));
+          cur=m[1].toLowerCase()+(isHi?'hi':'en');add(cur,body);continue;
+        }
+        if(m=line.match(/^(?:Correct\s*Answer|Answer|सही\s*उत्तर|उत्तर)(?:\s*\/\s*(?:Answer|उत्तर))?\s*:\s*([ABCD])\b/i)){cur='';f.answer=m[1].toUpperCase();continue;}
+        if(m=line.match(/^(?:Explanation|व्याख्या)\s*(?:\((Hindi|हिंदी|HI|English|EN)\))?\s*[:：-]\s*(.*)$/i)){
+          const explicit=m[1]||'';const body=m[2]||'';
+          const isHi=/^(Hindi|हिंदी|HI)$/i.test(explicit)||(!explicit&&hasHindiScript(body));
+          cur='ex'+(isHi?'hi':'en');add(cur,body);continue;
+        }
+        // Plain Q1. ... / प्रश्न 1. ...
+        if(m=line.match(/^(?:Q(?:uestion)?\s*\d+|प्रश्न\s*\d+)\s*[.)]?\s*(.*)$/i)){
+          cur='q'+(hasHindiScript(m[1])?'hi':'en');add(cur,m[1]);continue;
+        }
         if(cur)add(cur,line);
       }
       const question={hi:f.qhi,en:f.qen},options={hi:['a','b','c','d'].map(k=>f[k+'hi']),en:['a','b','c','d'].map(k=>f[k+'en'])},explanation={hi:f.exhi,en:f.exen};
       const q={question,options,correctIndex:'ABCD'.indexOf(f.answer||''),explanation,section:''};
-      if(q.correctIndex<0)throw new Error(`प्रश्न ${bi+1}: Correct Answer A/B/C/D दें।`);
+      if(q.correctIndex<0)throw new Error(`प्रश्न ${bi+1}: Correct Answer / उत्तर A, B, C या D दें।`);
       try{detectQuestionLanguage(q);}catch(e){throw new Error(`प्रश्न ${bi+1}: ${e.message}`);}
       parsed.push(q);
     }
