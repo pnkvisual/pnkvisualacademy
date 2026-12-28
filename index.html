@@ -4603,3 +4603,89 @@ body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block[hidden] {
   }
 }
 </style>
+
+
+<style id="pnk-exam-footer-buttons-visible-v5">
+/* Keep Previous / Mark Review / Next visible inside the phone viewport. */
+@media (max-width: 760px) {
+  body.test-active #testRunner {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+  body.test-active .pnk-demo-runner.pnk-compact-exam {
+    display: grid !important;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto !important;
+    align-content: stretch !important;
+    justify-content: stretch !important;
+    gap: 5px !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    padding: 5px 6px max(5px, env(safe-area-inset-bottom)) !important;
+  }
+  body.test-active .pnk-demo-top {
+    grid-row: 1 !important;
+    position: relative !important;
+    top: auto !important;
+    margin: 0 !important;
+  }
+  body.test-active .pnk-demo-grid:not([hidden]) {
+    grid-row: 2 !important;
+    max-height: 17dvh !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+  }
+  body.test-active .pnk-demo-question {
+    grid-row: 3 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+  }
+  body.test-active .pnk-demo-nav.pnk-three-nav {
+    grid-row: 4 !important;
+    position: relative !important;
+    inset: auto !important;
+    z-index: 30 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-self: stretch !important;
+    flex: none !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    gap: 5px !important;
+    overflow: visible !important;
+    background: #f5f7fa !important;
+  }
+  body.test-active .pnk-demo-nav.pnk-three-nav button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 7px 3px !important;
+    font-size: clamp(11px, 3vw, 13px) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    touch-action: manipulation !important;
+  }
+  body.test-active #pnkAnswerStatus {
+    grid-row: 5 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+}
+</style>
