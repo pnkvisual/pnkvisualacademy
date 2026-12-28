@@ -2469,7 +2469,7 @@ function renderSolutions(rows){
    <span class="pnk-solution-mode-status">${answersVisible?'Answers & Explanation: Show':'Answers & Explanation: Hide'}</span>
   </div>`;
   if(fullMode){
-   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Full Solution / पूरा समाधान</div><div class="pnk-full-solution-grid">${current.questions.map((_,i)=>card(i)+explanation(i)).join('')}</div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionTop">↑ Top</button></div>`;
+   root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Full Solution / पूरा समाधान</div><div class="pnk-full-solution-grid">${current.questions.map((_,i)=>card(i)+`<div class=\"pnk-solution-explanation-block\" ${answersVisible?'':'hidden'}><b>व्याख्या / Explanation</b><p>${esc(getData(i).explanation||'Explanation उपलब्ध नहीं है।')}</p></div>`).join('')}</div><div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button><button type="button" id="pnkSolutionTop">↑ Top</button></div>`;
   }else{
    root.innerHTML=toolbar+`<div class="pnk-solution-mode-caption">Single Solution / एक-एक प्रश्न</div>${card(active)}${explanation(active)}<div class="pnk-solution-bottom-nav"><button type="button" id="pnkSolutionBackBottom">← Back to Scorecard</button></div>`;
   }
@@ -2483,6 +2483,7 @@ function renderSolutions(rows){
   $('pnkSolutionTop')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
  };
  paint();
+ requestAnimationFrame(()=>{root.scrollIntoView({behavior:'auto',block:'start'});window.scrollTo({top:Math.max(0,root.getBoundingClientRect().top+window.scrollY-8),behavior:'auto'});});
 }
 function exitToList(){clearInterval(questionTimer);questionTimer=null;document.body.classList.remove('test-active');runner.style.display='none';runner.innerHTML='';header.classList.remove('hidden');renderSlots(mode,selectedSubject);}
 window.selectTestCategory=openExam;window.resetTestCategories=backToCategories;window.backToExamChoices=backToCategories;window.backToSubjects=()=>mode==='subject'?openSubjects():openExam(selectedExam);
@@ -3873,6 +3874,18 @@ window.pnkOpenAdminSection=function(id){
   setTimeout(()=>{el.style.outline='';},1300);
 };
 </script>
+
+<style id="pnk-solution-document-scroll-final">
+/* Solution content must grow naturally; the document itself is the only vertical scroller. */
+html:has(body.test-active),body.test-active{height:auto!important;min-height:100%!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:auto!important}
+body.test-active #tests,body.test-active #tests>.panel,body.test-active #testRunner,body.test-active #testRunner .pnk-demo-runner,body.test-active #testRunner .pnk-result-view,body.test-active #pnkLiveSolutionArea{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overflow-y:visible!important;overflow-x:visible!important;position:static!important}
+body.test-active #pnkLiveSolutionArea{display:block!important;width:100%!important;padding-bottom:40px!important}
+body.test-active #pnkLiveSolutionArea .pnk-full-solution-grid{display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;overflow:visible!important}
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overflow-y:visible!important;position:static!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block[hidden]{display:none!important}
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block p{white-space:pre-wrap!important;overflow:visible!important;overflow-wrap:anywhere!important;max-height:none!important}
+body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-controls{display:grid!important}
+</style>
 </body></html>
 <style id="pnk-final-clean-exam-style">
 #pnkExamHeader,.pnk-flow-card,.pnk-flow-back{border-color:#dce3eb!important;box-shadow:none!important}
