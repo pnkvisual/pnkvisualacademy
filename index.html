@@ -4805,3 +4805,20 @@ body.test-active #pnkLiveSolutionArea .pnk-solution-explanation-block[hidden] {
   }
 }
 </style>
+
+
+<style id="pnk-mobile-exam-top-gap-reduction-v7">
+/* Lift only the mock-test canvas to reclaim the unused top gap.
+   Extend its height by the same amount so the bottom navigation stays in view. */
+@media (max-width: 760px) {
+  body.test-active #testRunner:not(:has(.pnk-result-view)) {
+    overflow: visible !important;
+  }
+  body.test-active #testRunner:not(:has(.pnk-result-view)) > .pnk-demo-runner.pnk-compact-exam {
+    transform: translateY(-66px) !important;
+    height: calc(100% + 66px) !important;
+    min-height: calc(100% + 66px) !important;
+    max-height: none !important;
+  }
+}
+</style>
